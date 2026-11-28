@@ -1,0 +1,26 @@
+---
+import Ikone from "./Ikone.astro";
+import { PROGRAMMHEFT_DATEINAME, PROGRAMMHEFT_URL } from "../lib/programmheft.ts";
+
+/**
+ * Download des Programmhefts - auf "Programm" und "Anmeldung" derselbe Link.
+ * Ohne veroeffentlichungsreife Datei rendert die Komponente nichts.
+ */
+---
+
+{PROGRAMMHEFT_URL && (
+  <a class="programmheft" href={PROGRAMMHEFT_URL} download={PROGRAMMHEFT_DATEINAME}>
+    <Ikone name="download" /> Programmheft als PDF herunterladen
+  </a>
+)}
+
+<style>
+  .programmheft {
+    /* Mindestgroesse fuer Beruehrung (Regel 7). */
+    display: inline-flex;
+    gap: var(--raum-2);
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+</style>
