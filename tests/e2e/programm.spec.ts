@@ -68,16 +68,16 @@ test("Exkursionen sind anfangs zugeklappt und lassen sich ausklappen", async ({ 
 });
 
 test("verweist auf die Übersicht aller Exkursionen", async ({ page }) => {
-  await expect(page.getByRole("link", { name: "Alle Exkursionen im Überblick" })).toHaveAttribute(
-    "href",
-    "/exkursionen",
-  );
+  const verweis = page.getByRole("link", { name: "Alle Exkursionen im Überblick" });
+  await expect(verweis).toHaveAttribute("href", "/exkursionen");
+  // Steht im Gruppenkopf und bleibt sichtbar, auch wenn die Gruppe zugeklappt ist.
+  await expect(verweis).toBeVisible();
 });
 
 /**
  * Das Programmheft erscheint erst, wenn eine veröffentlichungsreife Fassung
- * vorliegt. Dann müssen Link und FAQ-Antwort zusammen da sein und die Datei
- * ein PDF sein - nicht nur eines von beiden.
+ * vorliegt. Dann müssen die Links unter "Programm" und "Anmeldung" und die
+ * FAQ-Antwort zusammen da sein und die Datei ein PDF sein - nicht nur eines davon.
  */
 test("bietet das Programmheft nur zusammen mit einer echten Datei an", async ({
   page,
@@ -85,12 +85,24 @@ test("bietet das Programmheft nur zusammen mit einer echten Datei an", async ({
 }) => {
   const link = page.getByRole("link", { name: /Programmheft als PDF/ });
   if ((await link.count()) === 0) {
+    await page.goto("/anmeldung");
+    await expect(page.getByText(/Programmheft/)).toHaveCount(0);
     await page.goto("/faq");
     await expect(page.getByText(/Programmheft als PDF/)).toHaveCount(0);
     return;
   }
-  const antwort = await request.get((await link.getAttribute("href")) ?? "");
+  const adresse = (await link.getAttribute("href")) ?? "";
+  const antwort = await request.get(adresse);
   expect(antwort.headers()["content-type"]).toContain("application/pdf");
+
+  await page.goto("/anmeldung");
+  await expect(page.getByRole("link", { name: /Programmheft als PDF/ })).toHaveAttribute(
+    "href",
+    adresse,
+  );
+  // Die Antwort steht zugeklappt in der FAQ - gezählt wird sie trotzdem.
+  await page.goto("/faq");
+  await expect(page.getByText(/Programmheft als PDF/)).toHaveCount(1);
 });
 
 test("kündigt die Exkursionen mit einem Einleitungstext an", async ({ page }) => {

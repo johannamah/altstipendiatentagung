@@ -74,7 +74,7 @@
     "id": "programm-als-pdf",
     "reihenfolge": 8,
     "frage": "Kann ich das Programm als PDF herunterladen?",
-    "antwort": "Ja. Unter „Programm“ kannst du das Programmheft als PDF herunterladen. Einzelne Programmpunkte kannst du dort außerdem merken und in deinen Kalender übernehmen.",
+    "antwort": "Ja. Unter „Programm“ und unter „Anmeldung“ kannst du das Programmheft als PDF herunterladen. Im Programm kannst du außerdem einzelne Programmpunkte merken und in deinen Kalender übernehmen.",
     "verweis": {
       "text": "Zum Programm",
       "href": "/programm"

@@ -31,10 +31,10 @@
     "titel": "Stadtführung I: Hildesheim entdecken – Bräuche, Rituale und Traditionen",
     "plaetze": 50,
     "zeitrahmen": "Freitag, 7. Mai 2027 · 12:30–17:00 Uhr (inkl. An- und Abreise)",
-    "ortId": "tourist-information",
-    "treffpunkt": "Tourist-Information am Marktplatz, Rathausstraße 20",
+    "ortId": "mariano-josephinum",
+    "treffpunkt": "Mariano-Josephinum, vor dem Eingang",
     "verantwortlich": "Susanne Kiesel (Gästebegleiterin)",
-    "info": "Ein Brauch unterscheidet einen Tag vom anderen - ein Handlungsablauf nach alter Väter Sitte. Gemeinsam spucken wir in die Hände, klopfen auf Holz und ziehen je nach Jahreszeit zu unterschiedlichen Themen los.\n\nWarum heißt es am Schlenkeltag: Neue Schuhe – neues Glück? Wann schließt die Lichtkärz und was hat es mit dem Agathabrot auf sich. Vom Obstbaumschütteln über die Donatusschellen werden längst vergessene Rituale in Erinnerung gerufen.\n\nBegleiten Sie gewandete Zeitreisende auf ihrem Weg – ob Bäckerin Walburga oder die Magd Hanna, ob Brauerin Immel Harms oder die Bürgermeister Tochter Ursula Brandis -Spaß ist garantiert und es wird vor mancher Gefahr gewarnt. Oder möchten Sie des Nachts dem Bilmesschneider begegnen?\n\nTreffpunkt: Tourist-Information am Marktplatz. Dauer: 90 Minuten. Gästebegleiterin: Susanne Kiesel.",
+    "info": "Ein Brauch unterscheidet einen Tag vom anderen - ein Handlungsablauf nach alter Väter Sitte. Gemeinsam spucken wir in die Hände, klopfen auf Holz und ziehen je nach Jahreszeit zu unterschiedlichen Themen los.\n\nWarum heißt es am Schlenkeltag: Neue Schuhe – neues Glück? Wann schließt die Lichtkärz und was hat es mit dem Agathabrot auf sich. Vom Obstbaumschütteln über die Donatusschellen werden längst vergessene Rituale in Erinnerung gerufen.\n\nBegleiten Sie gewandete Zeitreisende auf ihrem Weg – ob Bäckerin Walburga oder die Magd Hanna, ob Brauerin Immel Harms oder die Bürgermeister Tochter Ursula Brandis – Spaß ist garantiert, und es wird vor mancher Gefahr gewarnt. Oder möchten Sie des Nachts dem Bilmesschneider begegnen?\n\nDauer: 90 Minuten. Gästebegleiterin: Susanne Kiesel.",
     "anreise": "[Anreiseinfo einfügen]",
     "telefon": "[Telefonnummer einfügen]"
   },
@@ -43,10 +43,10 @@
     "reihenfolge": 4,
     "titel": "Stadtführung II: Hildesheim entdecken – Sagenhaftes Fachwerkviertel: Vom Kesselflicker zum Domprobst",
     "zeitrahmen": "Freitag, 7. Mai 2027 · 12:30–17:00 Uhr (inkl. An- und Abreise)",
-    "ortId": "tourist-information",
-    "treffpunkt": "Tourist-Information am Marktplatz, Rathausstraße 20",
+    "ortId": "mariano-josephinum",
+    "treffpunkt": "Mariano-Josephinum, vor dem Eingang",
     "verantwortlich": "Ira Urban (Gästebegleiterin)",
-    "info": "Von alter Handwerkskunst und erhofften Seelenheil erzählt das Hildesheimer Fachwerkviertel. Atemberaubende Ausblicke von den alten Wallanlagen sind genauso zu erleben wie geheimnisvolle Sagen und Legenden, die sich in alten Zeiten in diesem Stadtviertel zugetragen haben (sollen) …\n\nDie Führung bietet einen Einblick in die wichtigsten Sehenswürdigkeiten. Vom historischen Marktplatz geht es zu den UNESCO Welterbekirchen St. Michaelis und Dom mit 1000-jährigen Rosenstock.\n\nTreffpunkt: Tourist-Information am Marktplatz. Dauer: 120 Minuten. Gästebegleiterin: Ira Urban."
+    "info": "Von alter Handwerkskunst und erhofften Seelenheil erzählt das Hildesheimer Fachwerkviertel. Atemberaubende Ausblicke von den alten Wallanlagen sind genauso zu erleben wie geheimnisvolle Sagen und Legenden, die sich in alten Zeiten in diesem Stadtviertel zugetragen haben (sollen) …\n\nDie Führung bietet einen Einblick in die wichtigsten Sehenswürdigkeiten. Vom historischen Marktplatz geht es zu den UNESCO Welterbekirchen St. Michaelis und Dom mit 1000-jährigen Rosenstock.\n\nDauer: 120 Minuten. Gästebegleiterin: Ira Urban."
   },
   {
     "id": "exkursion-ndr",
@@ -55,9 +55,9 @@
     "plaetze": 50,
     "zeitrahmen": "Freitag, 7. Mai 2027 · 12:30–17:00 Uhr (inkl. An- und Abreise)",
     "ortId": "ndr-hannover",
-    "info": "Wie entstehen Nachrichten und wie prüfen Redaktionen, was wahr ist? Der Besuch im NDR-Landesfunkhaus Hannover soll Einblicke in die Radio- und Fernsehproduktion geben. Vorgesehen sind eine Studioführung und ein Gespräch mit journalistisch Verantwortlichen. Im Fokus stehen Pressefreiheit, künstliche Intelligenz, Desinformation und die Bedeutung unabhängiger Medien für Demokratie und eine europäische Öffentlichkeit.",
-    "treffpunkt": "[Treffpunkt einfügen]",
-    "anreise": "[Anreiseinfo einfügen]",
+    "info": "Wie entstehen Nachrichten und wie prüfen Redaktionen, was wahr ist? Der Besuch im NDR-Landesfunkhaus Hannover soll Einblicke in die Radio- und Fernsehproduktion geben. Vorgesehen sind eine Studioführung und ein Gespräch mit journalistisch Verantwortlichen. Im Fokus stehen Pressefreiheit, künstliche Intelligenz, Desinformation und die Bedeutung unabhängiger Medien für Demokratie und eine europäische Öffentlichkeit.\n\nWer möchte, kann den späteren Nachmittag und Abend nutzen, um Hannover zu entdecken.",
+    "treffpunkt": "Mariano-Josephinum, vor dem Eingang",
+    "anreise": "Gemeinsamer Transfer mit dem ÖPNV nach Hannover",
     "verantwortlich": "[Name Verantwortliche:r Orga-Team]",
     "telefon": "[Telefonnummer einfügen]"
   },
@@ -101,15 +101,19 @@
     "titel": "Kunst kennt keine Grenzen – Europäische Kunst und gesellschaftlicher Wandel im Sprengel Museum",
     "zeitrahmen": "Freitag, 7. Mai 2027 · 12:30–17:00 Uhr (inkl. An- und Abreise)",
     "ortId": "sprengel-museum",
-    "info": "Wie spiegeln Kunst und Kultur die gesellschaftlichen Umbrüche Europas wider? Das Sprengel Museum Hannover zählt zu den bedeutendsten Museen für moderne und zeitgenössische Kunst in Deutschland. Werke international renommierter Künstler wie Pablo Picasso, Max Beckmann und Kurt Schwitters eröffnen faszinierende Perspektiven auf die europäische Geschichte. Bei einer Führung durch ausgewählte Sammlungsbereiche entdecken wir, wie Kunst gesellschaftliche Veränderungen aufgreift, politische Entwicklungen hinterfragt und neue Denkweisen anstößt. Im Mittelpunkt steht die Frage, welche Bedeutung künstlerische Freiheit und kultureller Austausch für Demokratie und eine gemeinsame europäische Identität besitzen."
+    "info": "Wie spiegeln Kunst und Kultur die gesellschaftlichen Umbrüche Europas wider? Das Sprengel Museum Hannover zählt zu den bedeutendsten Museen für moderne und zeitgenössische Kunst in Deutschland. Werke international renommierter Künstler wie Pablo Picasso, Max Beckmann und Kurt Schwitters eröffnen faszinierende Perspektiven auf die europäische Geschichte. Bei einer Führung durch ausgewählte Sammlungsbereiche entdecken wir, wie Kunst gesellschaftliche Veränderungen aufgreift, politische Entwicklungen hinterfragt und neue Denkweisen anstößt. Im Mittelpunkt steht die Frage, welche Bedeutung künstlerische Freiheit und kultureller Austausch für Demokratie und eine gemeinsame europäische Identität besitzen.\n\nWer möchte, kann den späteren Nachmittag und Abend nutzen, um Hannover zu entdecken.",
+    "treffpunkt": "Mariano-Josephinum, vor dem Eingang",
+    "anreise": "Gemeinsamer Transfer mit dem ÖPNV nach Hannover"
   },
   {
     "id": "exkursion-landtag",
     "reihenfolge": 10,
-    "titel": "Politik, Debatten und Entscheidungen im Niedersächsischen Landtag – Demokratie hautnah erleben",
+    "titel": "Politik & Debatten im Niedersächsischen Landtag – Demokratie hautnah erleben",
     "zeitrahmen": "Freitag, 7. Mai 2027 · 12:30–17:00 Uhr (inkl. An- und Abreise)",
     "ortId": "landtag-hannover",
-    "info": "Wo wird Demokratie konkret gestaltet und wie entstehen politische Entscheidungen? Im Niedersächsischen Landtag, dem Herzen der Landespolitik, erleben wir parlamentarische Demokratie aus nächster Nähe. Bei einer Führung durch das historische Leineschloss und den modernen Plenarsaal erhalten wir Einblicke in die Arbeit der Abgeordneten, parlamentarische Abläufe und politische Entscheidungsprozesse. Dabei beleuchten wir auch das Zusammenspiel zwischen Landes-, Bundes- und Europapolitik und gehen der Frage nach, wie demokratische Mitbestimmung und politische Verantwortung unsere Gesellschaft prägen."
+    "info": "Wo wird Demokratie konkret gestaltet und wie entstehen politische Entscheidungen? Im Niedersächsischen Landtag, dem Herzen der Landespolitik, erleben wir parlamentarische Demokratie aus nächster Nähe. Bei einer Führung durch das historische Leineschloss und den modernen Plenarsaal erhalten wir Einblicke in die Arbeit der Abgeordneten, parlamentarische Abläufe und politische Entscheidungsprozesse. Dabei beleuchten wir auch das Zusammenspiel zwischen Landes-, Bundes- und Europapolitik und gehen der Frage nach, wie demokratische Mitbestimmung und politische Verantwortung unsere Gesellschaft prägen.\n\nWer möchte, kann den späteren Nachmittag und Abend nutzen, um Hannover zu entdecken.",
+    "treffpunkt": "Mariano-Josephinum, vor dem Eingang",
+    "anreise": "Gemeinsamer Transfer mit dem ÖPNV nach Hannover"
   },
   {
     "id": "exkursion-continental",
@@ -117,6 +121,8 @@
     "titel": "Europas Zukunft der Mobilität bei Continental – Innovation trifft Industrie",
     "zeitrahmen": "Freitag, 7. Mai 2027 · 12:30–17:00 Uhr (inkl. An- und Abreise)",
     "ortId": "continental",
-    "info": "Wie bleibt Europas Industrie im globalen Wettbewerb erfolgreich? Continental zählt zu den international führenden Reifenherstellern und blickt auf über 150 Jahre Unternehmensgeschichte in Hannover zurück. Bei unserem Unternehmensbesuch erhalten wir Einblicke in innovative Technologien, moderne Produktionsprozesse und die Herausforderungen eines weltweit tätigen Industriekonzerns. Im Mittelpunkt stehen die Zukunft der Mobilität, nachhaltige Produktion und die Wettbewerbsfähigkeit des Industriestandorts Europa. Gemeinsam diskutieren wir, welche Rolle Innovation, europäische Industriepolitik und internationale Märkte für die Zukunft deutscher Industrieunternehmen spielen."
+    "info": "Wie bleibt Europas Industrie im globalen Wettbewerb erfolgreich? Continental zählt zu den international führenden Reifenherstellern und blickt auf über 150 Jahre Unternehmensgeschichte in Hannover zurück. Bei unserem Unternehmensbesuch erhalten wir Einblicke in innovative Technologien, moderne Produktionsprozesse und die Herausforderungen eines weltweit tätigen Industriekonzerns. Im Mittelpunkt stehen die Zukunft der Mobilität, nachhaltige Produktion und die Wettbewerbsfähigkeit des Industriestandorts Europa. Gemeinsam diskutieren wir, welche Rolle Innovation, europäische Industriepolitik und internationale Märkte für die Zukunft deutscher Industrieunternehmen spielen.",
+    "treffpunkt": "Mariano-Josephinum, vor dem Eingang",
+    "anreise": "Gemeinsamer Transfer mit dem ÖPNV nach Hannover"
   }
 ]

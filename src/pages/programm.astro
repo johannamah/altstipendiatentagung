@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import Basis from "../layouts/Basis.astro";
 import Programmpunkt from "../components/Programmpunkt.astro";
 import Ikone from "../components/Ikone.astro";
+import ProgrammheftLink from "../components/ProgrammheftLink.astro";
 import {
   formatiereDatum,
   formatiereTagKurz,
@@ -14,7 +15,6 @@ import {
   type Programmpunkt as Punkt,
   type Spur,
 } from "../lib/programm.ts";
-import { PROGRAMMHEFT_DATEINAME, PROGRAMMHEFT_URL } from "../lib/programmheft.ts";
 
 const orte = new Map(
   (await getCollection("orte")).map((eintrag) => [eintrag.id, { id: eintrag.id, ...eintrag.data }]),
@@ -84,11 +84,7 @@ const tageAufbereitet = tage.map((tag) => ({
       Hier findet ihr alle Programmpunkte, Tag für Tag. Tippt auf einen Punkt für Beschreibung,
       Adresse und Wegbeschreibung.
     </p>
-    {PROGRAMMHEFT_URL && (
-      <a class="programmheft" href={PROGRAMMHEFT_URL} download={PROGRAMMHEFT_DATEINAME}>
-        <Ikone name="download" /> Programmheft als PDF herunterladen
-      </a>
-    )}
+    <ProgrammheftLink />
   </div>
 
   {/* Braucht JavaScript und wird erst davon eingeblendet. */}
@@ -558,10 +554,7 @@ const tageAufbereitet = tage.map((tag) => ({
     background: var(--hover);
   }
 
-  /* Eingerueckt und mit Verbindungslinie: Die Punkte gehoeren zum Kopf
-     darueber und stehen nicht gleichrangig im Tagesablauf. */
-  .gruppenlink,
-  .programmheft {
+  .gruppenlink {
     /* Mindestgroesse fuer Beruehrung (Regel 7). */
     display: inline-flex;
     gap: var(--raum-2);
@@ -573,6 +566,9 @@ const tageAufbereitet = tage.map((tag) => ({
   .eintrag[data-gruppe][data-zugeklappt] {
     display: none;
   }
+
+  /* Eingerueckt und mit Verbindungslinie: Die Punkte gehoeren zum Kopf
+     darueber und stehen nicht gleichrangig im Tagesablauf. */
 
   .eintrag[data-gruppe] {
     position: relative;

@@ -63,14 +63,14 @@
     "beginn": "2027-05-06T15:00",
     "ende": "2027-05-06T17:00",
     "ortId": "roemer-pelizaeus",
-    "beschreibung": "Eine Führung im Roemer- und Pelizaeus-Museum widmet sich der Vielfalt menschlichen Zusammenlebens. Die vorgesehene Dauerausstellung „Es ist angerichtet: Was tun wir Menschen alles?“ führt zu Lebensweisen, Vorstellungen und Handlungen unterschiedlicher Kulturen und Epochen.\n\nTreffpunkt: Haupteingang Mariano-Josephinum."
+    "beschreibung": "Eine Führung im Roemer- und Pelizaeus-Museum widmet sich der Vielfalt menschlichen Zusammenlebens. Die vorgesehene Dauerausstellung „Es ist angerichtet: Was tun wir Menschen alles?“ führt zu Lebensweisen, Vorstellungen und Handlungen unterschiedlicher Kulturen und Epochen.\n\nTreffpunkt: am Roemer- und Pelizaeus-Museum."
   },
   {
     "id": "partnerprogramm-weinfest",
     "titel": "Partnerprogramm: Europa im Gespräch – Gemeinsam zum Hildesheimer Weinfest",
     "beginn": "2027-05-06T15:00",
     "ende": "2027-05-06T17:00",
-    "beschreibung": "Ein gemeinsamer Spaziergang verbindet den Austausch über das Tagungsmotto mit einem Besuch des Hildesheimer Weinfests. Im Mittelpunkt stehen Begegnungen und Gespräche über Demokratie und Europa in geselliger Atmosphäre.\n\nTreffpunkt: Haupteingang Mariano-Josephinum.",
+    "beschreibung": "Ein gemeinsamer Spaziergang verbindet den Austausch über das Tagungsmotto mit einem Besuch des Hildesheimer Weinfests. Im Mittelpunkt stehen Begegnungen und Gespräche über Demokratie und Europa in geselliger Atmosphäre.\n\nTreffpunkt: vor dem Eingang des Mariano-Josephinums.",
     "ortId": "marktplatz"
   },
   {
@@ -134,7 +134,8 @@
     "beginn": "2027-05-07T12:30",
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
-    "ortId": "tourist-information"
+    "ortId": "mariano-josephinum",
+    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums."
   },
   {
     "id": "exkursion-stadt-2",
@@ -142,7 +143,8 @@
     "beginn": "2027-05-07T12:30",
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
-    "ortId": "tourist-information"
+    "ortId": "mariano-josephinum",
+    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums."
   },
   {
     "id": "exkursion-ndr",
@@ -151,7 +153,7 @@
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
     "ortId": "ndr-hannover",
-    "hinweis": "Treffpunkt, Transfer und Ansprechperson werden noch bekanntgegeben."
+    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums. Gemeinsamer Transfer mit dem ÖPNV nach Hannover; die Exkursion endet in Hannover. Details und Ansprechpersonen werden noch bekanntgegeben."
   },
   {
     "id": "exkursion-mittelstand",
@@ -186,7 +188,7 @@
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
     "ortId": "sprengel-museum",
-    "hinweis": "Treffpunkt, Transfer und Ansprechperson werden noch bekanntgegeben."
+    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums. Gemeinsamer Transfer mit dem ÖPNV nach Hannover; die Exkursion endet in Hannover. Details und Ansprechpersonen werden noch bekanntgegeben."
   },
   {
     "id": "exkursion-continental",
@@ -195,7 +197,7 @@
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
     "ortId": "continental",
-    "hinweis": "Treffpunkt, Transfer und Ansprechperson werden noch bekanntgegeben."
+    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums. Gemeinsamer Transfer mit dem ÖPNV nach Hannover. Details und Ansprechpersonen werden noch bekanntgegeben."
   },
   {
     "id": "weinfest",
@@ -343,11 +345,11 @@
   },
   {
     "id": "exkursion-landtag",
-    "titel": "Politik, Debatten und Entscheidungen im Niedersächsischen Landtag – Demokratie hautnah erleben",
+    "titel": "Politik & Debatten im Niedersächsischen Landtag – Demokratie hautnah erleben",
     "beginn": "2027-05-07T12:30",
     "ende": "2027-05-07T17:00",
     "ortId": "landtag-hannover",
     "spur": "exkursion",
-    "hinweis": "Treffpunkt, Transfer und Ansprechperson werden noch bekanntgegeben."
+    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums. Gemeinsamer Transfer mit dem ÖPNV nach Hannover; die Exkursion endet in Hannover. Details und Ansprechpersonen werden noch bekanntgegeben."
   }
 ]

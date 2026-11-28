@@ -145,6 +145,23 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     ).toBeVisible();
   });
 
+  /** Programmheft vom 28.11.2026: Stadtführungen und Hannover-Exkursionen starten am Tagungsort. */
+  test("Exkursionen nennen die Treffpunkte aus dem Programmheft", async ({ page }) => {
+    await page.goto("/exkursionen");
+
+    const stadtfuehrung = page.getByRole("article").filter({ hasText: "Stadtführung I:" });
+    await expect(
+      stadtfuehrung.getByText("Treffpunkt: vor dem Eingang des Mariano-Josephinums."),
+    ).toBeVisible();
+    await expect(page.getByText(/Tourist-Information/)).toHaveCount(0);
+
+    const ndr = page.getByRole("article").filter({ hasText: "beim NDR" });
+    await expect(
+      ndr.getByText(/ÖPNV nach Hannover; die Exkursion endet in Hannover/),
+    ).toBeVisible();
+    await expect(ndr.getByText(/um Hannover zu entdecken/)).toBeVisible();
+  });
+
   test("Essen & Trinken nennt die Empfehlungen mit Kartenlinks", async ({ page }) => {
     await page.goto("/essen-trinken");
 

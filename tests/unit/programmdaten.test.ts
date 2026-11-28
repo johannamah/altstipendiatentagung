@@ -27,11 +27,19 @@ interface Eintrag {
   zeitHinweis?: string;
   ortId?: string;
   spur?: string;
+  hinweis?: string;
+  beschreibung?: string;
   personen?: { name: string; rolle?: string }[];
 }
 
 const punkte = inhalt("programm.json") as (Eintrag & { status?: string })[];
-const orte = inhalt("orte.json") as { id: string; name: string; adresse?: string; plz?: string }[];
+const orte = inhalt("orte.json") as {
+  id: string;
+  name: string;
+  adresse?: string;
+  plz?: string;
+  hinweis?: string;
+}[];
 const ortIds = new Set(orte.map((o) => o.id));
 const exkursionen = new Map(
   (inhalt("exkursionen.json") as { id: string; titel: string; info?: string }[]).map((e) => [
@@ -199,5 +207,59 @@ describe("Programmdaten", () => {
     );
 
     expect(betroffen).toEqual([]);
+  });
+});
+
+/**
+ * Programmheft vom 28.11.2026: Treffpunkte und Transfers stehen jetzt fest, wo
+ * das Heft sie nennt. Was noch fehlt, kündigt der Hinweis weiter an.
+ */
+describe("Treffpunkte laut Programmheft vom 28.11.2026", () => {
+  const punkt = (id: string) => punkte.find((p) => p.id === id);
+
+  it.each(["exkursion-stadt", "exkursion-stadt-2"])(
+    "%s beginnt vor dem Eingang des Mariano-Josephinums",
+    (id) => {
+      expect(punkt(id)?.ortId).toBe("mariano-josephinum");
+      expect(exkursionen.get(id)?.info).not.toMatch(/Tourist/);
+    },
+  );
+
+  it("führt die Tourist-Information nicht mehr als Treffpunkt der Stadtführungen", () => {
+    expect(orte.filter((o) => o.hinweis?.includes("Stadtführung"))).toEqual([]);
+  });
+
+  it.each(["exkursion-ndr", "exkursion-sprengel", "exkursion-landtag", "exkursion-continental"])(
+    "%s fährt gemeinsam vom Mariano-Josephinum nach Hannover",
+    (id) => {
+      expect(punkt(id)?.hinweis).toMatch(/Mariano-Josephinum/);
+      expect(punkt(id)?.hinweis).toMatch(/ÖPNV nach Hannover/);
+    },
+  );
+
+  it.each(["exkursion-ndr", "exkursion-sprengel", "exkursion-landtag"])(
+    "%s sagt, dass die Exkursion in Hannover endet",
+    (id) => {
+      expect(punkt(id)?.hinweis).toMatch(/endet in Hannover/);
+    },
+  );
+
+  it("nennt die Landtagsexkursion mit dem neuen Titel", () => {
+    expect(punkt("exkursion-landtag")?.titel).toBe(
+      "Politik & Debatten im Niedersächsischen Landtag – Demokratie hautnah erleben",
+    );
+  });
+
+  it("trifft sich zum Museumsbesuch des Partnerprogramms direkt am Museum", () => {
+    expect(punkt("partnerprogramm")?.ortId).toBe("roemer-pelizaeus");
+    expect(punkt("partnerprogramm")?.beschreibung).toMatch(
+      /Treffpunkt: am Roemer- und Pelizaeus-Museum/,
+    );
+  });
+
+  it("trifft sich zum Weinfest-Spaziergang am Mariano-Josephinum", () => {
+    expect(punkt("partnerprogramm-weinfest")?.beschreibung).toMatch(
+      /Treffpunkt: vor dem Eingang des Mariano-Josephinums/,
+    );
   });
 });
