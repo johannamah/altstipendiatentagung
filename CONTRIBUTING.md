@@ -77,9 +77,11 @@ gh pr create --base main
 
 ## Deployment
 
-Produktiv deployt nur der Workflow `Deployment` von `main`
-([ADR-0013](docs/decisions/0013-hosting-auf-vercel.md)). Vorschauen zu Pull Requests
-baut die Git-Anbindung von Vercel.
+**Ein Push auf `main` ist ein Produktivdeployment**
+([ADR-0015](docs/decisions/0015-ziel-ist-immer-main.md)). Die Git-Anbindung von Vercel
+baut `main` als Produktion und jeden anderen Branch als Vorschau. Danach prüft der
+Workflow `Deployment` die echte Adresse, darunter die Zugangsabfrage. Er deployt selbst
+nicht.
 
 Kopfzeilen für Caching und Sicherheit sowie die Weiterleitung auf Adressen mit `/` am
 Ende stehen in `vercel.json`. `astro preview` wertet die Datei nicht aus —
@@ -89,11 +91,11 @@ Umgebungsvariablen der App (`PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_KEY`,
 `ZUGANGSWORT`) werden in Vercel gepflegt, nicht in GitHub. Lokal stehen sie in einer
 `.env`, die nie ins Repository gehört.
 
-Geht `main` nicht live, zuerst den letzten Lauf des Workflows `Deployment` ansehen.
-Er bricht gleich zu Beginn ab, wenn im GitHub Environment `production` das Secret
-`VERCEL_TOKEN` oder die Variablen `VERCEL_ORG_ID` und `VERCEL_PROJECT_ID` fehlen
-(Einrichtung: `docs/betrieb/einrichtung-vercel.html`). Die Previews der
-Feature-Branches in Vercel sagen darüber nichts.
+Geht `main` nicht live, in Vercel unter _Deployments_ nach einem
+**Production**-Deployment des Commits suchen; grüne Previews der Feature-Branches sagen
+darüber nichts. Ein bei Vercel gescheitertes Produktivdeployment meldet auch der
+Workflow `Deployment` mit Link zum Protokoll. Einrichtung und Fehlerbehebung:
+`docs/betrieb/einrichtung-vercel.html`.
 
 Zurück auf einen früheren Stand: im Vercel-Dashboard unter Deployments bei der
 gewünschten Version **Instant Rollback**. Das nächste Deployment von `main`

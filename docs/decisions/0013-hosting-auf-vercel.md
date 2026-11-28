@@ -76,3 +76,14 @@ frühere Version geht im Vercel-Dashboard mit einem Klick.
   des Vercel-Teams ist. In den Projekteinstellungen unter Deployment Protection prüfen.
 - Eine Content-Security-Policy fehlt noch (eigene Story); sie muss Supabase als
   Verbindungsziel erlauben.
+
+## Nachtrag (28.11.2026): Produktion über die Git-Anbindung
+
+Punkt 3 der Entscheidung ist durch [ADR-0015](0015-ziel-ist-immer-main.md) ersetzt. Vom 23. bis 28.11.2026 ging kein Stand live, weil der Workflow ohne Token und
+Projektkennungen bei jedem Merge abbrach. Seitdem gilt: **Ein Push auf `main` ist ein
+Produktivdeployment.** Vercel baut `main` selbst; der Workflow `Deployment` deployt nicht
+mehr, sondern prüft danach die echte Adresse wie bisher (Erreichbarkeit,
+Zugangsabfrage, Kopfzeilen, `www`-Weiterleitung). Die verworfene Alternative
+„Produktion über die Git-Anbindung“ ist damit gewählt. Ihr Nachteil, die fehlende
+Freigabe im Environment, wird durch Branch-Schutz und erforderliche Checks auf `main`
+aufgefangen.

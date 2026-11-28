@@ -275,9 +275,11 @@
           <h2>1. Überblick und Reihenfolge</h2>
           <p>
             Die App ist eine statische Website. Für jeden Pull Request baut Vercel über seine
-            Git-Anbindung eine Vorschau. Live geht nur, was auf <code>main</code> gemergt und im
-            GitHub Environment <code>production</code> freigegeben ist. Das erledigt der Workflow
-            <code>Deployment</code>. Die Ankündigungen lädt der Browser direkt aus Supabase. Die
+            Git-Anbindung eine Vorschau.
+            <strong>Jeder Push auf <code>main</code> ist ein Produktivdeployment:</strong> Vercel
+            baut und veröffentlicht ihn selbst (ADR-0015). Der Workflow
+            <code>Deployment</code> prüft danach von außen, ob die Seite erreichbar ist und die
+            Zugangsabfrage greift. Die Ankündigungen lädt der Browser direkt aus Supabase. Die
             Einrichtung dafür steht in <code>einrichtung-supabase.html</code>.
           </p>
           <div class="kasten achtung">
@@ -313,21 +315,19 @@
                 </tr>
                 <tr>
                   <td>7 Token und Kennungen</td>
-                  <td>Vercel</td>
-                  <td>Inhaber des Vercel-Kontos</td>
-                  <td>5 Min.</td>
+                  <td colspan="3">entfällt seit 28.11.2026</td>
                 </tr>
                 <tr>
-                  <td>8 Environment, Secrets, Branch-Schutz</td>
+                  <td>8 Branch-Schutz, Variable</td>
                   <td>GitHub</td>
                   <td>Repo-Admin (<code>johannamah</code>)</td>
-                  <td>15 Min.</td>
+                  <td>10 Min.</td>
                 </tr>
                 <tr>
                   <td>9 Erstes Deployment</td>
                   <td>GitHub</td>
-                  <td>beide (Merge und Freigabe)</td>
-                  <td>10 Min.</td>
+                  <td>wer den PR merged</td>
+                  <td>5 Min.</td>
                 </tr>
               </tbody>
             </table>
@@ -338,9 +338,9 @@
           <h2>2. Was noch gebraucht wird</h2>
           <div class="kasten achtung">
             <p>
-              <strong>Zugangsdaten nie in Chats, Issues, Commits oder diese Datei.</strong> Token
-              und Zugangswort gehören nur in den Passwortmanager, in Vercel und in die
-              GitHub-Secrets. Das Repository ist öffentlich.
+              <strong>Zugangsdaten nie in Chats, Issues, Commits oder diese Datei.</strong> Das
+              Zugangswort gehört nur in den Passwortmanager und in Vercel. Das Repository ist
+              öffentlich.
             </p>
           </div>
 
@@ -351,7 +351,7 @@
                 ><input type="checkbox" data-id="i-vercel-konto" /><span
                   ><strong>Wem gehört das Vercel-Projekt?</strong> Das Repository ist bereits mit
                   Vercel verbunden, vermutlich über das Konto von <code>johannamah</code>. Die
-                  Schritte 3 bis 5 und 7 macht diese Person.</span
+                  Schritte 3 bis 5 macht diese Person.</span
                 ></label
               >
             </li>
@@ -361,13 +361,6 @@
                   ><strong>Tarif:</strong> Der Hobby-Tarif ist laut Vercel auf private, nicht
                   kommerzielle Nutzung beschränkt. Mit dem Vorstand klären, ob das für eine
                   Vereinsseite reicht oder ob Pro nötig ist (F2).</span
-                ></label
-              >
-            </li>
-            <li>
-              <label
-                ><input type="checkbox" data-id="i-github" /><span
-                  >Die GitHub-Benutzernamen beider Entwickler. Sie geben Deployments frei.</span
                 ></label
               >
             </li>
@@ -443,9 +436,8 @@
             <li>
               <label
                 ><input type="checkbox" data-id="p-branch" /><span
-                  ><em>Environments → Production:</em> Branch <code>main</code>. Dass Vercel
-                  <code>main</code> trotzdem nicht selbst deployt, regelt
-                  <code>vercel.json</code>.</span
+                  ><em>Environments → Production:</em> Branch <code>main</code>. Jeder Push auf
+                  <code>main</code> geht damit direkt live.</span
                 ></label
               >
             </li>
@@ -595,39 +587,13 @@ dig CNAME www.altstipendiaten-jahrestagung.de +short</code></pre>
         </section>
 
         <section id="token">
-          <h2>7. Token und Kennungen für GitHub</h2>
-          <h3>Token</h3>
-          <ol class="schritte">
-            <li>
-              <a href="https://vercel.com/account/settings/tokens">Account Settings → Tokens</a> →
-              <em>Create Token</em>.
-            </li>
-            <li>
-              Name <code>github-actions-altstipendiatentagung</code>, Scope: das Team bzw. Konto, in
-              dem das Projekt liegt, Ablauf: ein Datum nach der Tagung, z. B. Ende Juni 2027.
-            </li>
-            <li>
-              Das Token wird <strong>nur einmal</strong> angezeigt. Direkt in GitHub eintragen
-              (Schritt 8) und im Passwortmanager ablegen.
-            </li>
-          </ol>
-          <h3>Kennungen</h3>
-          <ul>
-            <li>
-              <strong>Project ID:</strong> Projekt →
-              <em>Settings → General → Project ID</em> (beginnt mit <code>prj_</code>).
-            </li>
-            <li>
-              <strong>Org ID:</strong> bei einem Team
-              <em>Team Settings → General → Team ID</em> (beginnt mit <code>team_</code>), bei einem
-              persönlichen Konto <em>Account Settings → General → Vercel ID</em>.
-            </li>
-          </ul>
+          <h2>7. Token und Kennungen für GitHub (entfällt)</h2>
           <div class="kasten hinweis">
             <p>
-              Alternativ schreibt <code>npx vercel link</code> beide Kennungen nach
-              <code>.vercel/project.json</code>. Der Ordner steht in <code>.gitignore</code> und
-              wird nicht committet.
+              Seit dem 28.11.2026 deployt Vercel <code>main</code> selbst (ADR-0015). GitHub braucht
+              dafür weder Token noch Projektkennungen. Ein früher angelegtes Token in Vercel unter
+              <em>Account Settings → Tokens</em> löschen, ein Environment
+              <code>production</code> mit Secrets in GitHub ebenfalls.
             </p>
           </div>
         </section>
@@ -640,36 +606,13 @@ dig CNAME www.altstipendiaten-jahrestagung.de +short</code></pre>
             </p>
           </div>
 
-          <h3>Environment <code>production</code></h3>
-          <ol class="schritte">
-            <li>
-              <em>Settings → Environments → New environment</em>, Name genau
-              <code>production</code>.
-            </li>
-            <li>
-              <strong>Required reviewers:</strong> beide Entwickler,
-              <em>Prevent self-review</em> anhaken.
-            </li>
-            <li>
-              <strong>Deployment branches and tags:</strong> <em>Selected branches</em> →
-              <code>main</code>.
-            </li>
-            <li>
-              <strong>Environment secret:</strong> <code>VERCEL_TOKEN</code> = Token aus Schritt 7.
-            </li>
-            <li>
-              <strong>Environment variables:</strong>
-              <ul>
-                <li><code>VERCEL_ORG_ID</code> = Org ID</li>
-                <li><code>VERCEL_PROJECT_ID</code> = Project ID</li>
-                <li>
-                  <code>VORABZUGANG</code> = <code>aktiv</code>. Der Workflow prüft dann nach jedem
-                  Deployment, dass die Zugangsabfrage greift. Fehlt die Variable, gilt ebenfalls
-                  <code>aktiv</code>.
-                </li>
-              </ul>
-            </li>
-          </ol>
+          <h3>Variable <code>VORABZUGANG</code></h3>
+          <p>
+            <em>Settings → Secrets and variables → Actions → Variables → New repository variable</em
+            >: <code>VORABZUGANG</code> = <code>aktiv</code>. Der Workflow
+            <code>Deployment</code> prüft dann nach jedem Produktivdeployment, dass die
+            Zugangsabfrage greift. Fehlt die Variable, gilt ebenfalls <code>aktiv</code>.
+          </p>
 
           <h3>Branch-Schutz für <code>main</code></h3>
           <p>
@@ -688,7 +631,7 @@ dig CNAME www.altstipendiaten-jahrestagung.de +short</code></pre>
             <li>
               <label
                 ><input type="checkbox" data-id="g-checks" /><span
-                  >Require status checks to pass: <code>pruefen</code>,
+                  >Require status checks to pass: <code>pruefen</code>, <code>Ziel ist main</code>,
                   <code>End-to-End und Barrierefreiheit</code>, <code>Lighthouse</code>. Optional
                   <code>Vercel</code>, die Vorschau muss sich bauen lassen.</span
                 ></label
@@ -698,6 +641,14 @@ dig CNAME www.altstipendiaten-jahrestagung.de +short</code></pre>
               <label
                 ><input type="checkbox" data-id="g-force" /><span
                   >Block force pushes, Restrict deletions.</span
+                ></label
+              >
+            </li>
+            <li>
+              <label
+                ><input type="checkbox" data-id="g-loeschen" /><span
+                  ><em>Settings → General → Pull Requests:</em> „Automatically delete head branches"
+                  an. Ein Push auf einen schon gemergten Branch fällt dann eher auf.</span
                 ></label
               >
             </li>
@@ -714,21 +665,17 @@ dig CNAME www.altstipendiaten-jahrestagung.de +short</code></pre>
         <section id="erstes-deployment">
           <h2>9. Erstes Deployment</h2>
           <p>
-            Voraussetzungen: Schritte 3 bis 8 erledigt, beide Domains in Vercel mit „Valid
-            Configuration".
+            Voraussetzungen: Schritte 3 bis 6 und 8 erledigt, beide Domains in Vercel mit „Valid
+            Configuration", <code>ZUGANGSWORT</code> in Vercel gesetzt.
           </p>
           <ol class="schritte">
             <li>
-              PRs reviewen und mergen: <strong>#16</strong> (Jetztkarte), danach bei den aufbauenden
-              PRs die Basis auf <code>main</code> umstellen und sie nacheinander mergen.
+              PR reviewen und auf <code>main</code> mergen. Vercel baut <code>main</code> sofort als
+              Production-Deployment.
             </li>
             <li>
-              <em>Actions → Deployment</em> zeigt „Produktion" als <em>Waiting</em>. Die
-              <strong>andere</strong> Person → <em>Review deployments</em> →
-              <code>production</code> → <em>Approve and deploy</em>.
-            </li>
-            <li>
-              Der Job prüft, holt die Vercel-Einstellungen, baut, deployt und ruft die Adresse ab.
+              Sobald Vercel fertig ist, startet <em>Actions → Deployment → Produktion prüfen</em>
+              von selbst und ruft die Adresse ab.
             </li>
           </ol>
           <h3>Kontrolle</h3>
@@ -781,18 +728,16 @@ dig CNAME www.altstipendiaten-jahrestagung.de +short</code></pre>
           <ol class="schritte">
             <li>
               PR mit den letzten Textänderungen: Platzhalterhinweis der Datenschutzerklärung
-              entfernen, Datum eintragen, mergen und deployen.
+              entfernen, Datum eintragen, mergen (geht damit live).
             </li>
             <li>
               Vercel → <em>Settings → Environment Variables</em> → <code>ZUGANGSWORT</code> löschen.
             </li>
+            <li>GitHub → Repository-Variable <code>VORABZUGANG</code> auf <code>aus</code>.</li>
             <li>
-              GitHub → Environment <code>production</code> → Variable <code>VORABZUGANG</code> auf
-              <code>aus</code>.
-            </li>
-            <li>
-              GitHub → <em>Actions → Deployment → Run workflow</em> (Branch <code>main</code>) und
-              freigeben. Die Prüfung erwartet jetzt eine Seite <em>ohne</em> Sperre.
+              Vercel → <em>Deployments</em> → aktuelles Production-Deployment →
+              <em>Redeploy</em> (das Zugangswort wird beim Bauen gelesen). Danach prüft der Workflow
+              <code>Deployment</code> eine Seite <em>ohne</em> Sperre.
             </li>
             <li>Im privaten Fenster öffnen und die Seiten durchklicken.</li>
           </ol>
@@ -810,25 +755,18 @@ dig CNAME www.altstipendiaten-jahrestagung.de +short</code></pre>
               </thead>
               <tbody>
                 <tr>
-                  <td>„The specified token is not valid" / „No existing credentials found"</td>
+                  <td>„Das Produktivdeployment … ist bei Vercel fehlgeschlagen"</td>
                   <td>
-                    Secret <code>VERCEL_TOKEN</code> fehlt, ist abgelaufen oder gehört zu einem
-                    anderen Konto. Neues Token nach Schritt 7.
-                  </td>
-                </tr>
-                <tr>
-                  <td>„Project not found"</td>
-                  <td>
-                    <code>VERCEL_ORG_ID</code> oder <code>VERCEL_PROJECT_ID</code> falsch, oder das
-                    Token hat keinen Zugriff auf dieses Team.
+                    Der Build bei Vercel ist gescheitert. Das verlinkte Protokoll öffnen; live
+                    bleibt der vorige Stand.
                   </td>
                 </tr>
                 <tr>
                   <td>„Vorabzugang ist aktiv, aber die Seite hat keine Zugangsabfrage"</td>
                   <td>
                     <code>ZUGANGSWORT</code> fehlt in Vercel für <em>Production</em>, oder es wurde
-                    nach dem Bauen angelegt. Variable prüfen, Workflow erneut starten. Bis dahin ist
-                    die Seite ohne Abfrage erreichbar.
+                    nach dem Bauen angelegt. Variable prüfen, in Vercel <em>Redeploy</em>. Bis dahin
+                    ist die Seite ohne Abfrage erreichbar.
                   </td>
                 </tr>
                 <tr>
@@ -853,12 +791,13 @@ dig CNAME www.altstipendiaten-jahrestagung.de +short</code></pre>
                 </tr>
                 <tr>
                   <td>
-                    Ein Push auf <code>main</code> erscheint in Vercel als Production-Deployment
+                    Ein Push auf <code>main</code> erscheint in Vercel <em>nicht</em> als
+                    Production-Deployment
                   </td>
                   <td>
-                    Die Git-Anbindung ignoriert <code>vercel.json</code>. Prüfen, ob die Datei auf
-                    <code>main</code> liegt. Bis dahin baut Vercel <code>main</code> selbst, ohne
-                    Freigabe.
+                    Production-Branch in Vercel (Schritt 3) muss <code>main</code> sein, und
+                    <code>vercel.json</code> darf <code>main</code> nicht abschalten
+                    (<code>git.deploymentEnabled</code>). So war es vom 23. bis 28.11.2026.
                   </td>
                 </tr>
               </tbody>
@@ -876,14 +815,8 @@ dig CNAME www.altstipendiaten-jahrestagung.de +short</code></pre>
           </p>
           <h3>Zugangswort wechseln</h3>
           <p>
-            Variable in Vercel ändern, Workflow erneut starten. Alle Geräte müssen das neue Wort
+            Variable in Vercel ändern, in Vercel <em>Redeploy</em>. Alle Geräte müssen das neue Wort
             einmal eingeben.
-          </p>
-          <h3>Token erneuern</h3>
-          <p>
-            Vor Ablauf ein neues Token erzeugen, das Secret in GitHub ersetzen und das alte Token in
-            Vercel löschen. Das gilt auch sofort, wenn jemand ausscheidet oder das Token sichtbar
-            geworden ist.
           </p>
           <h3>Nach der Tagung</h3>
           <p>
