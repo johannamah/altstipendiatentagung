@@ -40,3 +40,4 @@ ein neues ADR, und das alte erhält den Status „Abgelöst durch".
 | [0012](0012-hosting-auf-cloudflare.md)          | Hosting auf Cloudflare mit Deployment über Actions   | Zurückgezogen |
 | [0013](0013-hosting-auf-vercel.md)              | Hosting auf Vercel, Produktion über GitHub Actions   | Vorgeschlagen |
 | [0014](0014-ankuendigungen-aus-supabase.md)     | Ankündigungen aus einer Supabase-Datenbank           | Vorgeschlagen |
+| [0015](0015-ziel-ist-immer-main.md)             | Ziel ist immer `main`                                | Vorgeschlagen |

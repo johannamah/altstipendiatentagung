@@ -12,6 +12,7 @@ Die Stiftung beschreibt die Alumni-Arbeit als Vernetzung über Regionalgruppen, 
 - Für jedes Issue ist durch eine zweite KI (z.B. Codex) oder durch einen Menschen zu reviewen.
 - Claude Code, Codex und weitere Coding-Agenten sind Werkzeuge, keine menschlichen Reviewer. Ein zweites Modell, bevorzugt Codex, prüft Änderungen unabhängig auf Korrektheit, Sicherheits- und Datenschutzrisiken, Regressionen, Testlücken und Wartbarkeit.
 - Ein Pull Request ist zu reviewen durch einen Menschen oder durch ein zweites Modell. Ein Merge darf nicht vom gleichen Modell vorgenommen werden, welches das Feature entwickelt hat
+- **Ziel ist immer `main`:** Jeder Branch entsteht frisch vom aktuellen `origin/main`, jeder Pull Request zielt auf `main`. Keine gestapelten PRs auf andere Feature-Branches. Ist der PR eines Branches gemergt, kommt dort nichts mehr dazu: Nachträge bekommen einen neuen Branch von `main` und einen neuen PR. Der CI-Check „Ziel ist main“ meldet beide Fehler.
 - Schützt den Hauptbranch: direkte Pushes und Force-Pushes deaktivieren, Pull Request verlangen, Reviewpflicht aktivieren und erforderliche Status Checks erzwingen. Wo verfügbar, veraltete Freigaben nach neuen Commits verwerfen und ungelöste Review-Konversationen vor Merge verlangen.
 - Halte wichtige Entscheidungen und abgelehnte Alternativen knapp in `docs/decisions/` fest (ADR). Aktualisiere diese Datei, falls Projektregeln sich ändern.
 

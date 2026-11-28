@@ -56,6 +56,25 @@ Vor dem ersten `npm run test:e2e` einmalig:
 npx playwright install --with-deps chromium
 ```
 
+## Branches und Pull Requests
+
+Alles muss in `main` ankommen — nur `main` geht live. Deshalb:
+
+```bash
+git switch main && git pull --ff-only     # immer vom aktuellen Stand
+git switch -c feat/kurzer-name
+# ... arbeiten, committen ...
+git push -u origin feat/kurzer-name
+gh pr create --base main
+```
+
+- Ein PR zielt immer auf `main`, nie auf einen anderen Feature-Branch. Baut eine
+  Änderung auf einem offenen PR auf, wartet sie auf dessen Merge.
+- Vor jedem weiteren Push prüfen, ob der PR noch offen ist (`gh pr view`). Ist er
+  gemergt, gehört der Nachtrag auf einen neuen Branch von `main`.
+- Der Check **Ziel ist main** (schnelle Prüfstufe) schlägt fehl, wenn ein PR nicht auf
+  `main` zielt oder ein Commit auf einem Branch mit bereits gemergtem PR landet.
+
 ## Deployment
 
 Produktiv deployt nur der Workflow `Deployment` von `main`
@@ -69,6 +88,12 @@ Abweichungen zwischen lokaler Vorschau und Vercel haben oft dort ihre Ursache.
 Umgebungsvariablen der App (`PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_KEY`,
 `ZUGANGSWORT`) werden in Vercel gepflegt, nicht in GitHub. Lokal stehen sie in einer
 `.env`, die nie ins Repository gehört.
+
+Geht `main` nicht live, zuerst den letzten Lauf des Workflows `Deployment` ansehen.
+Er bricht gleich zu Beginn ab, wenn im GitHub Environment `production` das Secret
+`VERCEL_TOKEN` oder die Variablen `VERCEL_ORG_ID` und `VERCEL_PROJECT_ID` fehlen
+(Einrichtung: `docs/betrieb/einrichtung-vercel.html`). Die Previews der
+Feature-Branches in Vercel sagen darüber nichts.
 
 Zurück auf einen früheren Stand: im Vercel-Dashboard unter Deployments bei der
 gewünschten Version **Instant Rollback**. Das nächste Deployment von `main`
