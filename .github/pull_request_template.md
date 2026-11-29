@@ -37,5 +37,7 @@ npm run pruefen
 
 ## Review
 
+- [ ] Branch frisch vom aktuellen `main`, PR zielt auf `main` (Check „Ziel ist main“)
+
 <!-- AGENTS.md: unabhängige Modellprüfung (bevorzugt Codex) UND Freigabe durch die
      zweite Person. Es merged nicht, wer entwickelt hat. -->

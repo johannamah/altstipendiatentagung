@@ -22,7 +22,7 @@ const konfiguration = JSON.parse(readFileSync(wurzel("vercel.json"), "utf8")) as
   framework: string;
   outputDirectory: string;
   trailingSlash: boolean;
-  git: { deploymentEnabled: Record<string, boolean> };
+  git?: { deploymentEnabled?: Record<string, boolean> };
   headers: Kopfzeilenregel[];
 };
 
@@ -50,11 +50,23 @@ describe("Vercel-Konfiguration", () => {
   });
 
   /**
-   * Produktion nur ueber den Workflow mit Freigabe (AGENTS.md). Ein Push auf
-   * main darf nicht nebenbei ueber die Git-Anbindung live gehen.
+   * Ein Push auf main ist ein Produktivdeployment (Entscheidung vom 28.11.2026,
+   * ADR-0015). Vom 23. bis 28.11. war die Git-Anbindung fuer main abgeschaltet
+   * und der Ersatzweg ueber GitHub Actions ohne Zugangsdaten - main ging nicht live.
    */
-  it("deployt main nicht ueber die Git-Anbindung", () => {
-    expect(konfiguration.git.deploymentEnabled.main).toBe(false);
+  it("deployt jeden Push auf main ueber die Git-Anbindung", () => {
+    expect(konfiguration.git?.deploymentEnabled?.main).not.toBe(false);
+  });
+
+  /** Genau ein Weg in die Produktion: Der Workflow prueft nur noch, er deployt nicht. */
+  it("hat keinen zweiten Deploymentweg ueber GitHub Actions", () => {
+    const workflow = readFileSync(wurzel(".github/workflows/deployment.yml"), "utf8");
+    // Der Block unter "on:" bis zur naechsten Zeile ohne Einrueckung.
+    const ausloeser = /^on:\n((?:[ \t#].*\n|\n)*)/m.exec(workflow)?.[1] ?? "";
+
+    expect(ausloeser).toMatch(/^ {2}deployment_status:/m);
+    expect(ausloeser).not.toMatch(/^ {2}push:/m);
+    expect(workflow).not.toMatch(/vercel@?\S*\s+deploy/);
   });
 
   it("enthaelt keine Cloudflare-Konfiguration mehr", () => {

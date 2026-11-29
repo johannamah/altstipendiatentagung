@@ -56,11 +56,32 @@ Vor dem ersten `npm run test:e2e` einmalig:
 npx playwright install --with-deps chromium
 ```
 
+## Branches und Pull Requests
+
+Alles muss in `main` ankommen — nur `main` geht live. Deshalb:
+
+```bash
+git switch main && git pull --ff-only     # immer vom aktuellen Stand
+git switch -c feat/kurzer-name
+# ... arbeiten, committen ...
+git push -u origin feat/kurzer-name
+gh pr create --base main
+```
+
+- Ein PR zielt immer auf `main`, nie auf einen anderen Feature-Branch. Baut eine
+  Änderung auf einem offenen PR auf, wartet sie auf dessen Merge.
+- Vor jedem weiteren Push prüfen, ob der PR noch offen ist (`gh pr view`). Ist er
+  gemergt, gehört der Nachtrag auf einen neuen Branch von `main`.
+- Der Check **Ziel ist main** (schnelle Prüfstufe) schlägt fehl, wenn ein PR nicht auf
+  `main` zielt oder ein Commit auf einem Branch mit bereits gemergtem PR landet.
+
 ## Deployment
 
-Produktiv deployt nur der Workflow `Deployment` von `main`
-([ADR-0013](docs/decisions/0013-hosting-auf-vercel.md)). Vorschauen zu Pull Requests
-baut die Git-Anbindung von Vercel.
+**Ein Push auf `main` ist ein Produktivdeployment**
+([ADR-0015](docs/decisions/0015-ziel-ist-immer-main.md)). Die Git-Anbindung von Vercel
+baut `main` als Produktion und jeden anderen Branch als Vorschau. Danach prüft der
+Workflow `Deployment` die echte Adresse, darunter die Zugangsabfrage. Er deployt selbst
+nicht.
 
 Kopfzeilen für Caching und Sicherheit sowie die Weiterleitung auf Adressen mit `/` am
 Ende stehen in `vercel.json`. `astro preview` wertet die Datei nicht aus —
@@ -69,6 +90,12 @@ Abweichungen zwischen lokaler Vorschau und Vercel haben oft dort ihre Ursache.
 Umgebungsvariablen der App (`PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_KEY`,
 `ZUGANGSWORT`) werden in Vercel gepflegt, nicht in GitHub. Lokal stehen sie in einer
 `.env`, die nie ins Repository gehört.
+
+Geht `main` nicht live, in Vercel unter _Deployments_ nach einem
+**Production**-Deployment des Commits suchen; grüne Previews der Feature-Branches sagen
+darüber nichts. Ein bei Vercel gescheitertes Produktivdeployment meldet auch der
+Workflow `Deployment` mit Link zum Protokoll. Einrichtung und Fehlerbehebung:
+`docs/betrieb/einrichtung-vercel.html`.
 
 Zurück auf einen früheren Stand: im Vercel-Dashboard unter Deployments bei der
 gewünschten Version **Instant Rollback**. Das nächste Deployment von `main`

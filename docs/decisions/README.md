@@ -38,5 +38,6 @@ ein neues ADR, und das alte erhält den Status „Abgelöst durch".
 | [0010](0010-zugangssperre.md)                   | Zugangsabfrage vor der unfertigen Anwendung          | Vorgeschlagen |
 | [0011](0011-anmeldung-ueber-microsoft-forms.md) | Anmeldung über Microsoft Forms des Vereins           | Angenommen    |
 | [0012](0012-hosting-auf-cloudflare.md)          | Hosting auf Cloudflare mit Deployment über Actions   | Zurückgezogen |
-| [0013](0013-hosting-auf-vercel.md)              | Hosting auf Vercel, Produktion über GitHub Actions   | Vorgeschlagen |
+| [0013](0013-hosting-auf-vercel.md)              | Hosting auf Vercel (Produktion: siehe ADR-0015)      | Vorgeschlagen |
 | [0014](0014-ankuendigungen-aus-supabase.md)     | Ankündigungen aus einer Supabase-Datenbank           | Vorgeschlagen |
+| [0015](0015-ziel-ist-immer-main.md)             | Ziel ist immer `main`, und `main` ist Produktion     | Vorgeschlagen |

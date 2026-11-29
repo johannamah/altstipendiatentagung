@@ -45,9 +45,9 @@ Lauf gegen WCAG 2.2 AA geprüft.
 Die App läuft unter **https://altstipendiaten-jahrestagung.de** auf Vercel
 ([ADR-0013](docs/decisions/0013-hosting-auf-vercel.md)).
 
-- Jeder Merge auf `main` startet den Workflow `Deployment`. Er wartet auf die Freigabe
-  im GitHub Environment `production`, prüft, deployt und ruft danach die echte Adresse
-  ab.
+- Jeder Push auf `main` ist ein Produktivdeployment: Vercel baut `main` selbst
+  ([ADR-0015](docs/decisions/0015-ziel-ist-immer-main.md)). Danach ruft der Workflow
+  `Deployment` die echte Adresse ab und prüft sie.
 - Pull Requests bekommen über die Git-Anbindung von Vercel eine Vorschau.
 - Bis zum Go-Live ist die Zugangsabfrage aus
   [ADR-0010](docs/decisions/0010-zugangssperre.md) aktiv.
