@@ -141,7 +141,7 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     await expect(hennies).toBeInViewport();
     await expect(hennies.getByText(/^Was für die einen Abfall ist/)).toBeVisible();
     await expect(
-      page.getByText(/Exkursionswünsche gibst du während der Anmeldung an/),
+      page.getByText(/Exkursionswünsche gibst Du während der Anmeldung an/),
     ).toBeVisible();
   });
 
