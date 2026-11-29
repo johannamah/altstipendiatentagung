@@ -28,7 +28,7 @@
     "id": "anmeldung",
     "reihenfolge": 3,
     "frage": "Wie melde ich mich an?",
-    "antwort": "Über das Anmeldeformular (Microsoft Forms). Dort gibst du auch deine Exkursionswünsche an. Die Teilnahmeoptionen findest du unter „Anmeldung“.",
+    "antwort": "Über das Anmeldeformular (Microsoft Forms). Dort gibst Du auch Deine Exkursionswünsche an. Die Teilnahmeoptionen findest Du unter „Anmeldung“.",
     "verweis": {
       "text": "Zum Anmeldeformular",
       "href": "https://forms.cloud.microsoft/e/sg2gfhJ2uc"
@@ -48,7 +48,7 @@
     "id": "exkursion-waehlen",
     "reihenfolge": 5,
     "frage": "Wie wähle ich meine Exkursion?",
-    "antwort": "Deine Exkursionswünsche gibst du während der Anmeldung an. Eine nachträgliche Änderung ist nicht vorgesehen.",
+    "antwort": "Deine Exkursionswünsche gibst Du während der Anmeldung an. Eine nachträgliche Änderung ist nicht vorgesehen.",
     "verweis": {
       "text": "Alle Exkursionen im Überblick",
       "href": "/exkursionen"
@@ -58,7 +58,7 @@
     "id": "exkursion-aendern",
     "reihenfolge": 6,
     "frage": "Kann ich meine Exkursion nachträglich ändern?",
-    "antwort": "Nach der Verteilung sind die Exkursionen final geplant. In Einzelfällen komm bitte auf das Organisationsteam bzw. die Geschäftsstelle (Sergej Gergej) zu. Solltest du nicht mehr an einer Exkursion teilnehmen können, melde dich bitte kurz bei der Ansprechperson der Exkursion ab.",
+    "antwort": "Nach der Verteilung sind die Exkursionen final geplant. In Einzelfällen komm bitte auf das Organisationsteam bzw. die Geschäftsstelle (Sergej Gergej) zu. Solltest Du nicht mehr an einer Exkursion teilnehmen können, melde Dich bitte kurz bei der Ansprechperson der Exkursion ab.",
     "verweis": {
       "text": "Zum Orga-Team",
       "href": "/kontakt"
@@ -74,7 +74,7 @@
     "id": "programm-als-pdf",
     "reihenfolge": 8,
     "frage": "Kann ich das Programm als PDF herunterladen?",
-    "antwort": "Ja. Unter „Programm“ und unter „Anmeldung“ kannst du das Programmheft als PDF herunterladen. Im Programm kannst du außerdem einzelne Programmpunkte merken und in deinen Kalender übernehmen.",
+    "antwort": "Ja. Unter „Programm“ und unter „Anmeldung“ kannst Du das Programmheft als PDF herunterladen. Im Programm kannst Du außerdem einzelne Programmpunkte merken und in Deinen Kalender übernehmen.",
     "verweis": {
       "text": "Zum Programm",
       "href": "/programm"
@@ -84,7 +84,7 @@
     "id": "uebernachtung",
     "reihenfolge": 9,
     "frage": "Gibt es eine Übernachtungsmöglichkeit?",
-    "antwort": "Ja. In mehreren Hotels sind Zimmerkontingente für die Tagung reserviert. Adressen, Preise und Buchungslinks findest du unter „Unterbringung“.",
+    "antwort": "Ja. In mehreren Hotels sind Zimmerkontingente für die Tagung reserviert. Adressen, Preise und Buchungslinks findest Du unter „Unterbringung“.",
     "verweis": {
       "text": "Zur Unterbringung",
       "href": "/unterbringung"
@@ -94,7 +94,7 @@
     "id": "fotos",
     "reihenfolge": 10,
     "frage": "Wo kann ich Fotos der Tagung ansehen oder hochladen?",
-    "antwort": "Über „Fotos“ kommst du zu den Fotos der Tagung im OneDrive des Vereins. Dort gibt es auch einen Bereich, in dem du selbst Fotos teilen kannst. Der Zugriff ist durch ein Passwort geschützt, das auf der Tagung bekannt gegeben wird.",
+    "antwort": "Über „Fotos“ kommst Du zu den Fotos der Tagung im OneDrive des Vereins. Dort gibt es auch einen Bereich, in dem Du selbst Fotos teilen kannst. Der Zugriff ist durch ein Passwort geschützt, das auf der Tagung bekannt gegeben wird.",
     "verweis": {
       "text": "Zu den Fotos",
       "href": "/fotos"
@@ -110,7 +110,7 @@
     "id": "fragen-vor-ort",
     "reihenfolge": 12,
     "frage": "An wen wende ich mich bei kurzfristigen Fragen vor Ort?",
-    "antwort": "An das Organisationsteam. Wer wofür zuständig ist und wie du die Ansprechpersonen erreichst, steht unter „Kontakt & Orga-Team“.",
+    "antwort": "An das Organisationsteam. Wer wofür zuständig ist und wie Du die Ansprechpersonen erreichst, steht unter „Kontakt & Orga-Team“.",
     "verweis": {
       "text": "Zum Orga-Team",
       "href": "/kontakt"

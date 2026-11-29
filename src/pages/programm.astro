@@ -81,7 +81,7 @@ const tageAufbereitet = tage.map((tag) => ({
       <Ikone name="clipboard" /> Programm
     </h1>
     <p>
-      Hier findet ihr alle Programmpunkte, Tag für Tag. Tippt auf einen Punkt für Beschreibung,
+      Hier findet Ihr alle Programmpunkte, Tag für Tag. Tippt auf einen Punkt für Beschreibung,
       Adresse und Wegbeschreibung.
     </p>
     <ProgrammheftLink />
@@ -147,7 +147,7 @@ const tageAufbereitet = tage.map((tag) => ({
                         <br />
                       </>
                     )}
-                    Diese Punkte laufen parallel – ihr entscheidet euch für einen.
+                    Diese Punkte laufen parallel – Ihr entscheidet Euch für einen.
                     {gruppe.spur === "exkursion" && (
                       <>
                         <br />
@@ -344,8 +344,8 @@ const tageAufbereitet = tage.map((tag) => ({
       } else {
         melde(
           auswahl.includes(id)
-            ? `„${titel}“ zu eurem Programm hinzugefügt.`
-            : `„${titel}“ aus eurem Programm entfernt.`,
+            ? `„${titel}“ zu Eurem Programm hinzugefügt.`
+            : `„${titel}“ aus Eurem Programm entfernt.`,
         );
       }
     });
@@ -422,7 +422,7 @@ const tageAufbereitet = tage.map((tag) => ({
     zeichneAuswahl();
 
     if (nurAuswahlZeigen && auswahl.length === 0) {
-      melde("Ihr habt euch noch nichts gemerkt. Tippt bei einem Punkt auf „Merken“.");
+      melde("Ihr habt Euch noch nichts gemerkt. Tippt bei einem Punkt auf „Merken“.");
     } else {
       melde(nurAuswahlZeigen ? `Es werden ${auswahl.length} gemerkte Punkte gezeigt.` : "");
     }

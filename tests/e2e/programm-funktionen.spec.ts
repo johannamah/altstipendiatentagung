@@ -74,7 +74,7 @@ test.describe("Mein Programm", () => {
       "aria-pressed",
       "true",
     );
-    await expect(page.getByRole("status")).toContainText("zu eurem Programm hinzugefügt");
+    await expect(page.getByRole("status")).toContainText("zu Eurem Programm hinzugefügt");
 
     // Regel 32: Die Auswahl muss einen Neuaufbau ueberstehen.
     await page.reload();
