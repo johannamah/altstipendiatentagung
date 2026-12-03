@@ -263,3 +263,15 @@ describe("Treffpunkte laut Programmheft vom 28.11.2026", () => {
     );
   });
 });
+
+/** Position nachgetragen am 29.11.2026; das Programmheft nennt nur „MdEP“. */
+describe("Podium „Nie wieder?“", () => {
+  it("nennt David McAllister mit seiner Position im Europäischen Parlament", () => {
+    const personen = punkte.find((p) => p.id === "panel-nie-wieder")?.personen ?? [];
+
+    expect(personen).toContainEqual({
+      name: "David McAllister",
+      rolle: "MdEP (Vorsitzender des Ausschusses für auswärtige Angelegenheiten)",
+    });
+  });
+});
