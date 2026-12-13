@@ -49,6 +49,7 @@ const exportierbar = istExportierbar(punkt);
       <h3 class="titel">
         {punkt.titel}
         {punkt.optional && <span class="marke marke-optional">freiwillig</span>}
+        {punkt.anmeldungNoetig && <span class="marke marke-anmeldung">Anmeldung notwendig</span>}
         {statusText && <span class="marke marke-status">{statusText}</span>}
       </h3>
 
@@ -250,6 +251,12 @@ const exportierbar = istExportierbar(punkt);
     color: var(--schlagwort-text);
     background: var(--schlagwort-flaeche);
     border: 1px solid var(--schlagwort-rand);
+  }
+
+  .marke-anmeldung {
+    color: var(--hinweis-text);
+    background: var(--hinweis-flaeche);
+    border: 1px solid var(--hinweis-rand);
   }
 
   .hinweis {
