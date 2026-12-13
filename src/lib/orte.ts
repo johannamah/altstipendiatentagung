@@ -10,6 +10,16 @@
 export type Ortsart =
   "tagungsort" | "exkursion" | "uebernachtung" | "rahmenprogramm" | "gastronomie";
 
+export type Gastrokategorie = "restaurant" | "bar" | "cafe" | "imbiss";
+
+/** Gruppen auf der Seite Essen & Trinken, in dieser Reihenfolge. */
+export const GASTROKATEGORIEN: { id: Gastrokategorie; titel: string }[] = [
+  { id: "restaurant", titel: "Restaurants" },
+  { id: "bar", titel: "Bars" },
+  { id: "cafe", titel: "Cafés" },
+  { id: "imbiss", titel: "Für den schnellen Hunger" },
+];
+
 export interface Ort {
   id: string;
   name: string;
