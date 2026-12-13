@@ -19,6 +19,7 @@ const kontakte = eintraege
 const abschnitte = [
   { titel: "Ansprechpersonen", personen: kontakte.filter((p) => p.gruppe === "orga") },
   { titel: "Geschäftsstelle", personen: kontakte.filter((p) => p.gruppe === "geschaeftsstelle") },
+  { titel: "Vorstand", personen: kontakte.filter((p) => p.gruppe === "vorstand") },
 ].filter((abschnitt) => abschnitt.personen.length > 0);
 
 /** Platzhalter erkennen, damit sie nicht wie eine echte Angabe aussehen. */
@@ -55,7 +56,8 @@ const initialen = (name: string) =>
   </aside>
 
   {/* Erst das Orga-Team, dann die Geschäftsstelle des Vereins - sie gehört
-      nicht zum Orga-Team, ist aber für Einzelfälle ansprechbar (FAQ). */}
+      nicht zum Orga-Team, ist aber für Einzelfälle ansprechbar (FAQ). Ganz
+      unten der Vorstand, ohne Kontaktdaten (Wunsch vom 13.12.2026). */}
   {abschnitte.map(({ titel, personen }) => (
     <>
       <h2>{titel}</h2>

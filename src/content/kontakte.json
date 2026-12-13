@@ -78,5 +78,13 @@
     "bereich": "Leiter der Geschäftsstelle",
     "telefon": "030 23000-322",
     "email": "s.gergej@altstipendiaten.de"
+  },
+  {
+    "id": "annette-dorn-baltes",
+    "name": "Dr. Annette Dorn-Baltes",
+    "reihenfolge": 10,
+    "gruppe": "vorstand",
+    "bereich": "Vorstand Tagungen und Überregionales",
+    "bild": "../assets/kontakte/annette-dorn-baltes.jpg"
   }
 ]
