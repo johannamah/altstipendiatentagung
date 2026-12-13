@@ -94,6 +94,8 @@ const programm = defineCollection({
        * Offener Punkt aus der Vorlage, der in der Ansicht sichtbar gemacht wird.
        * Kein interner Vermerk - was hier steht, ist oeffentlich.
        */
+      /** Anmeldung über das Anmeldeformular nötig (z. B. Get Together): zeigt eine Marke an. */
+      anmeldungNoetig: z.boolean().default(false),
       hinweis: z.string().optional(),
       /**
        * Mitwirkende aus dem Programmheft 2027. Das Repository ist oeffentlich:
