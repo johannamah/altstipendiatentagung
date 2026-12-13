@@ -7,7 +7,7 @@
     "spur": "rahmen",
     "ortId": "deseo",
     "optional": true,
-    "hinweis": "Anmeldung notwendig.",
+    "anmeldungNoetig": true,
     "beschreibung": "Der Get Together am Vorabend ist der lockere Auftakt unserer Tagung: In ungezwungener Atmosphäre könnt Ihr bei einem Getränk bekannte Gesichter wiedertreffen und ins Gespräch kommen. Damit wir vorab für alle reservieren können, meldet Euch bitte über das Anmeldeformular dafür an."
   },
   {
