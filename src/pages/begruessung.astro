@@ -50,8 +50,10 @@ const grussworte = eintraege
         ))}
       </div>
 
+      {/* Urhebervermerk nach § 13 UrhG - beim Porträt von Annegret
+          Kramp-Karrenbauer verlangt der Fotograf ihn ausdrücklich. */}
       {grusswort.bildnachweis && !grusswort.bildnachweis.startsWith("[") && (
-        <p class="nachweis">Bild: {grusswort.bildnachweis}</p>
+        <p class="nachweis">Bild: © {grusswort.bildnachweis}</p>
       )}
     </article>
   ))}

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 import { SEITENBEREICHE } from "../../src/daten/bereiche.ts";
 import { erwarteKeinSeitenScroll } from "./hilfen.ts";
@@ -390,18 +390,32 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     await expect(page.getByText(/führt die Jahrestagung 2027 nach Hildesheim/)).toBeVisible();
   });
 
-  /**
-   * Der Text von Annegret Kramp-Karrenbauer fehlt noch. Statt eines erfundenen
-   * Beispiels oder Blindtexts unter ihrem Namen steht dort, dass er folgt.
-   */
-  test("Begrüßung sagt, dass ein fehlendes Grußwort folgt", async ({ page }) => {
+  const grusswortVon = (page: Page, name: string) =>
+    page.getByRole("article").filter({ has: page.getByRole("heading", { name }) });
+
+  /** Seit 13.12.2026 liegt der Wortlaut vor; vorher stand dort "folgt in Kürze". */
+  test("Begrüßung zeigt das Grußwort von Annegret Kramp-Karrenbauer", async ({ page }) => {
     await page.goto("/begruessung");
 
-    const grusswort = page.getByRole("article").filter({
-      has: page.getByRole("heading", { name: "Annegret Kramp-Karrenbauer" }),
-    });
-    await expect(grusswort).toContainText("Das Grußwort folgt in Kürze.");
-    await expect(page.getByText(/Lorem ipsum|Beispieltext/)).toHaveCount(0);
+    const grusswort = grusswortVon(page, "Annegret Kramp-Karrenbauer");
+    await expect(grusswort).toContainText("Bundesministerin a. D.");
+    await expect(grusswort).toContainText(
+      "Ihre Jahrestagung führt Sie in diesem Jahr nach Hildesheim.",
+    );
+    await expect(page.getByText(/folgt in Kürze|Lorem ipsum|Beispieltext/)).toHaveCount(0);
+  });
+
+  /** Urhebervermerk unter dem Grußwort; ohne bekannten Nachweis steht keiner. */
+  test("Begrüßung nennt die Bildnachweise", async ({ page }) => {
+    await page.goto("/begruessung");
+
+    await expect(grusswortVon(page, "Annegret Kramp-Karrenbauer")).toContainText(
+      "Bild: © Tobias Koch",
+    );
+    await expect(grusswortVon(page, "Dr. Matthias Wilkes")).toContainText(
+      "Bild: © Altstipendiaten der Konrad-Adenauer-Stiftung e. V.",
+    );
+    await expect(grusswortVon(page, "Dr. Ingo Meyer").getByText(/^Bild:/)).toHaveCount(0);
   });
 
   /** Das Orga-Team steht ohne Bild, die drei Grußworte mit Porträt. */
