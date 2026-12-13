@@ -275,7 +275,7 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     expect(faqHinweis!.y).toBeLessThan(erstePerson!.y);
   });
 
-  /** Porträts liegen erst für einen Teil des Orga-Teams vor; die übrigen zeigen Initialen. */
+  /** Seit 13.12.2026 liegt für das ganze Orga-Team ein Porträt vor. */
   test("Kontakt zeigt die hinterlegten Porträts", async ({ page }) => {
     await page.goto("/kontakt");
 
@@ -287,10 +287,10 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
       "Marvin Pawelczyk",
       "Brit Fillies",
       "Sven Lüdiger",
+      "Ferdinand Meißner",
     ]) {
       await expect(page.getByRole("img", { name: `Porträt von ${name}` })).toBeVisible();
     }
-    await expect(page.getByRole("img", { name: "Porträt von Ferdinand Meißner" })).toHaveCount(0);
   });
 
   /**

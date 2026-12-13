@@ -68,7 +68,8 @@
     "name": "Ferdinand Meißner",
     "bereich": "[Zuständigkeitsbereich einfügen]",
     "telefon": "[Telefonnummer einfügen]",
-    "email": "[E-Mail einfügen]"
+    "email": "[E-Mail einfügen]",
+    "bild": "../assets/kontakte/ferdinand-meissner.jpg"
   },
   {
     "id": "sergej-gergej",
