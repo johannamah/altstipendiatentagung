@@ -49,7 +49,9 @@ const genau = istGenauBestimmt(ort);
       <a href={googleMapsVerweis(ort)} target="_blank" rel="noopener">
         <Ikone name="globe" />
         <span>Google Maps</span>
-        <span class="nur-vorlesen">– {ort.name} – öffnet in neuem Tab</span>
+                  <span class="nur-vorlesen">
+            – {ort.name} – {ort.telefon}
+          </span>
       </a>
 
       <a href={appleKartenVerweis(ort)} target="_blank" rel="noopener">
