@@ -26,6 +26,8 @@ export interface Programmpunkt {
   spur: Spur;
   status: Bestaetigung;
   optional: boolean;
+  /** Anmeldung über das Anmeldeformular nötig; zeigt die Marke "Anmeldung notwendig". */
+  anmeldungNoetig?: boolean;
   hinweis?: string;
   personen: ReadonlyArray<{ name: string; rolle?: string }>;
 }
