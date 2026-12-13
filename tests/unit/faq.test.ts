@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
+import { ANMELDEFORMULAR } from "../../src/daten/anmeldung.ts";
 import { FOTOHINWEIS } from "../../src/daten/fotos.ts";
 
 /**
@@ -104,9 +105,13 @@ describe("FAQ-Inhalte vom 28.11.2026", () => {
     ]);
   });
 
+  /** Neues Formular seit 13.12.2026; Seite "Anmeldung" und FAQ nennen dieselbe Adresse. */
   it("verlinkt bei der Anmeldung direkt das Formular", () => {
     const verweis = finde("anmeldung")?.verweis;
-    expect(verweis?.href).toBe("https://forms.cloud.microsoft/e/sg2gfhJ2uc");
+    expect(ANMELDEFORMULAR).toBe(
+      "https://forms.cloud.microsoft/pages/responsepage.aspx?id=zEenvU1aF0Kvp3sgiHQ_Ty2lBH7djVxCg-U9hGfwvOZUMUxISzhTTVRBSFU4SkNJV1U2VFRSSDNLWC4u&route=shorturl",
+    );
+    expect(verweis?.href).toBe(ANMELDEFORMULAR);
   });
 
   it.each([

@@ -8,6 +8,8 @@ import ProgrammheftLink from "../components/ProgrammheftLink.astro";
 import { ANMELDEFORMULAR } from "../daten/anmeldung.ts";
 import { FOTOHINWEIS } from "../daten/fotos.ts";
 import { PROGRAMMHEFT_URL } from "../lib/programmheft.ts";
+// no-inline: auch eine kleine Datei bleibt eine eigene Datei, nie eine data:-Adresse.
+import DATENSCHUTZ_ANMELDUNG from "../dokumente/datenschutzerklaerung-anmeldung-2027.pdf?url&no-inline";
 
 /**
  * Anmeldung: Vor dem Formular stehen die Teilnahmeoptionen, damit man weiss,
@@ -31,6 +33,9 @@ const beitraegeOffen = optionen.some(
   (option) => !option.beitragMitglied || !option.beitragNichtMitglied,
 );
 const OFFEN = "folgt";
+
+/** Dateiname beim Herunterladen - lesbar statt des Hashes aus dem Build. */
+const DATENSCHUTZ_DATEINAME = "Datenschutzerklaerung-Anmeldung-Jahrestagung-2027.pdf";
 ---
 
 <Basis
@@ -50,6 +55,16 @@ const OFFEN = "folgt";
       <Ikone name="edit" />
       <span>Zum Anmeldeformular</span>
       <span class="nur-vorlesen"> – öffnet in neuem Tab</span>
+    </a>
+
+    {/* Die Datenschutzerklärung des Vereins gilt für das Formular - deshalb
+        steht sie direkt daneben (Stand 09.12.2026, Wunsch vom 13.12.2026). */}
+    <p class="datenschutz">
+      Wie der Verein Deine Angaben aus dem Formular verarbeitet, steht in der Datenschutzerklärung
+      zur Anmeldung.
+    </p>
+    <a class="download" href={DATENSCHUTZ_ANMELDUNG} download={DATENSCHUTZ_DATEINAME}>
+      <Ikone name="download" /> Datenschutzerklärung zur Anmeldung (PDF)
     </a>
   </section>
 
@@ -133,6 +148,19 @@ const OFFEN = "folgt";
     text-decoration: none;
     background: var(--kachel-pink-von);
     border-radius: 999px;
+  }
+
+  .datenschutz {
+    margin: var(--raum-4) 0 var(--raum-1);
+  }
+
+  .download {
+    /* Mindestgroesse fuer Beruehrung (Regel 7), wie beim Programmheft. */
+    display: inline-flex;
+    gap: var(--raum-2);
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
   }
 
   .tabellenbereich {

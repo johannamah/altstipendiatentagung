@@ -64,3 +64,13 @@ Zweck und Löschfrist.
 - Exkursionen werden nicht mehr nach „first come, first served“ vergeben: Teilnehmende
   geben Wünsche an, das Orga-Team verteilt. Damit erledigt sich die offene Frage nach
   Kontingenten im Formular.
+
+## Nachtrag (13.12.2026)
+
+- Neues Anmeldeformular, neue Adresse:
+  `https://forms.cloud.microsoft/pages/responsepage.aspx?id=zEenvU1aF0Kvp3sgiHQ_Ty2lBH7djVxCg-U9hGfwvOZUMUxISzhTTVRBSFU4SkNJV1U2VFRSSDNLWC4u&route=shorturl`
+  (`src/daten/anmeldung.ts`, gleichlautend in der FAQ). Die Adresse vom 28.11.2026 ist
+  abgelöst.
+- Die Datenschutzerklärung des Vereins zur Anmeldung (Stand 09.12.2026) steht auf
+  `/anmeldung` direkt unter dem Formular-Link zum Herunterladen
+  (`src/dokumente/datenschutzerklaerung-anmeldung-2027.pdf`).
