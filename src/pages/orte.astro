@@ -25,6 +25,16 @@ const ortZu = (id: string): Ort => {
 };
 
 const ausgangsort = ortZu(AUSGANGSORT_ID);
+
+/* Stadtplan zum Herunterladen: Liegt die Datei unter
+   src/dokumente/stadtplan-hildesheim.pdf, erscheint der Link; fehlt sie, steht
+   keiner da - kein Verweis ins Leere. */
+const planDateien = import.meta.glob<string>("../dokumente/stadtplan-hildesheim.pdf", {
+  query: "?url&no-inline",
+  import: "default",
+  eager: true,
+});
+const stadtplanPdf: string | undefined = Object.values(planDateien)[0];
 const wege = WEGE_IM_STADTPLAN.map(({ ortId, zusatz, weg }) => {
   const ort = ortZu(ortId);
   return { ziel: zusatz ? `${ort.name} (${zusatz})` : ort.name, adresse: ort.adresse, weg };
@@ -84,6 +94,15 @@ const gruppen = ARTEN_AUF_DIESER_SEITE.map((art) => ({
       <a class="vollbild" href={vollbild.src} target="_blank" rel="noopener">
         Stadtplan in voller Größe öffnen<span class="nur-vorlesen"> – öffnet in neuem Tab</span>
       </a>
+      {stadtplanPdf && (
+        <a
+          class="vollbild"
+          href={stadtplanPdf}
+          download="Stadtplan-Hildesheim-Jahrestagung-2027.pdf"
+        >
+          <Ikone name="download" /> Stadtplan als PDF herunterladen
+        </a>
+      )}
     </figcaption>
   </figure>
 
@@ -186,9 +205,16 @@ const gruppen = ARTEN_AUF_DIESER_SEITE.map((art) => ({
   .vollbild {
     /* Mindestgröße für Berührung (Regel 7). */
     display: inline-flex;
+    gap: var(--raum-2);
     align-items: center;
     min-height: 44px;
     font-weight: 600;
+  }
+
+  .stadtplan figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .wege {
