@@ -106,11 +106,29 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
    * Verweis, nicht das Formular selbst: Ein Test, der bei Microsoft anklopft,
    * haengt an deren Erreichbarkeit und erzeugt dort Aufrufe.
    */
+  /** Die Datenschutzerklärung des Vereins gilt für das Formular und steht direkt daneben. */
+  test("Anmeldung bietet die Datenschutzerklärung als PDF an", async ({ page, request }) => {
+    await page.goto("/anmeldung");
+
+    const link = page.getByRole("link", { name: "Datenschutzerklärung zur Anmeldung (PDF)" });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute(
+      "download",
+      "Datenschutzerklaerung-Anmeldung-Jahrestagung-2027.pdf",
+    );
+    const antwort = await request.get((await link.getAttribute("href")) ?? "");
+    expect(antwort.ok()).toBe(true);
+    expect(antwort.headers()["content-type"]).toContain("application/pdf");
+  });
+
   test("Anmeldung zeigt die Teilnahmeoptionen und verlinkt das Formular", async ({ page }) => {
     await page.goto("/anmeldung");
 
     const formular = page.getByRole("link", { name: /Zum Anmeldeformular/ });
-    await expect(formular).toHaveAttribute("href", "https://forms.cloud.microsoft/e/sg2gfhJ2uc");
+    await expect(formular).toHaveAttribute(
+      "href",
+      "https://forms.cloud.microsoft/pages/responsepage.aspx?id=zEenvU1aF0Kvp3sgiHQ_Ty2lBH7djVxCg-U9hGfwvOZUMUxISzhTTVRBSFU4SkNJV1U2VFRSSDNLWC4u&route=shorturl",
+    );
     await expect(formular).toHaveAttribute("target", "_blank");
 
     const tabelle = page.getByRole("table", { name: "Teilnahmeoptionen" });
@@ -313,7 +331,7 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     await page.getByText("Wie melde ich mich an?").click();
     await expect(page.getByRole("link", { name: /Zum Anmeldeformular/ })).toHaveAttribute(
       "href",
-      "https://forms.cloud.microsoft/e/sg2gfhJ2uc",
+      "https://forms.cloud.microsoft/pages/responsepage.aspx?id=zEenvU1aF0Kvp3sgiHQ_Ty2lBH7djVxCg-U9hGfwvOZUMUxISzhTTVRBSFU4SkNJV1U2VFRSSDNLWC4u&route=shorturl",
     );
 
     await page.getByText("An wen wende ich mich bei kurzfristigen Fragen vor Ort?").click();
