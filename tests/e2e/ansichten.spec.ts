@@ -183,10 +183,10 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
   test("Essen & Trinken nennt die Empfehlungen mit Kartenlinks", async ({ page }) => {
     await page.goto("/essen-trinken");
 
-    for (const lokal of ["Zur Scharfen Ecke", "Gasthof Kupferschmiede", "Café Bar Tasca Arcada"]) {
+    for (const lokal of ["Schlegel's Weinstube", "Sorgenfrei.BAR", "Villa Café", "Mr. Lecker"]) {
       await expect(page.getByText(lokal).first()).toBeVisible();
     }
-    await expect(page.getByRole("link", { name: /Google Maps/ })).toHaveCount(6);
+    await expect(page.getByRole("link", { name: /Google Maps/ })).toHaveCount(18);
   });
 
   test("Hildesheim führt die Restaurants nicht mehr doppelt", async ({ page }) => {
@@ -396,19 +396,30 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     await page.goto("/essen-trinken");
 
     const lokale = page.locator(".lokale > li");
-    await expect(lokale).toHaveCount(6);
+    await expect(lokale).toHaveCount(18);
     await expect(lokale.first().getByRole("link", { name: /Google Maps/ })).toBeVisible();
     await expect(lokale.first().getByRole("link", { name: /Apple Karten/ })).toBeVisible();
   });
 
-  /**
-   * Die Adressen fehlen - dann muss dastehen, dass die Verweise nur suchen.
-   * Sonst hält man den Treffer für geprüft.
-   */
-  test("Essen & Trinken sagt, dass die Verweise ohne Adresse nur suchen", async ({ page }) => {
+  /** Die Lokale stehen nach Art gruppiert; Telefon und Website sind verlinkt. */
+  test("Essen & Trinken gruppiert die Lokale und zeigt Anruf- und Website-Link", async ({
+    page,
+  }) => {
     await page.goto("/essen-trinken");
 
-    await expect(page.getByText(/Die Kartenlinks suchen nach dem Namen/).first()).toBeVisible();
+    const gruppen = page.getByRole("heading", { level: 2 });
+    await expect(gruppen).toHaveText(["Restaurants", "Bars", "Cafés", "Für den schnellen Hunger"]);
+
+    const weinstube = page.locator(".lokale > li", { hasText: "Schlegel's Weinstube" });
+    await expect(weinstube.getByText(/fachwerkhaus/i)).toBeVisible();
+    await expect(weinstube.getByRole("link", { name: /Anrufen/ })).toHaveAttribute(
+      "href",
+      "tel:+49512133133",
+    );
+    await expect(weinstube.getByRole("link", { name: /Website/ })).toHaveAttribute(
+      "href",
+      /schlegels-weinstuben\.de/,
+    );
   });
 
   /** Reihenfolge wie im Programmheft 2027: zuerst das Orga-Team, dann die Grußworte. */
