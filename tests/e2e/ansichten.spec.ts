@@ -212,6 +212,22 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     );
   });
 
+  /** Wunsch vom 13.12.2026: ganz unten, mit Bild und Funktion, ohne Kontaktdaten. */
+  test("Kontakt nennt ganz unten den Vorstand ohne Kontaktdaten", async ({ page }) => {
+    await page.goto("/kontakt");
+
+    await expect(page.getByRole("heading", { level: 2, name: "Vorstand" })).toBeVisible();
+    await expect(page.locator(".personen h3").last()).toHaveText("Dr. Annette Dorn-Baltes");
+    const dornBaltes = page
+      .getByRole("listitem")
+      .filter({ has: page.getByRole("heading", { name: "Dr. Annette Dorn-Baltes" }) });
+    await expect(dornBaltes).toContainText("Vorstand Tagungen und Überregionales");
+    await expect(
+      dornBaltes.getByRole("img", { name: "Porträt von Dr. Annette Dorn-Baltes" }),
+    ).toBeVisible();
+    await expect(dornBaltes.getByRole("link")).toHaveCount(0);
+  });
+
   /** Der Hinweis ist Teil der Anmeldung - er steht dort und bei den Fotos. */
   for (const pfad of ["/anmeldung", "/fotos"]) {
     test(`${pfad} weist darauf hin, dass fotografiert wird`, async ({ page }) => {
