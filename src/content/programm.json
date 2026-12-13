@@ -7,14 +7,16 @@
     "spur": "rahmen",
     "ortId": "deseo",
     "optional": true,
-    "hinweis": "Anmeldung notwendig."
+    "hinweis": "Anmeldung notwendig.",
+    "beschreibung": "Der Get Together am Vorabend ist der lockere Auftakt der Tagung: In ungezwungener Atmosphäre trefft Ihr bei einem Getränk bekannte Gesichter wieder und kommt ins Gespräch. Damit wir reservieren können, meldet Euch bitte vorab über das Anmeldeformular dafür an."
   },
   {
     "id": "registrierung",
     "titel": "Registrierung & Mittagsimbiss",
     "beginn": "2027-05-06T11:30",
     "ende": "2027-05-06T13:00",
-    "ortId": "mariano-josephinum"
+    "ortId": "mariano-josephinum",
+    "beschreibung": "Kommt in Ruhe an, holt Euer Namensschild ab und stellt dem Orga-Team Eure Fragen. Dazu gibt es einen kleinen Imbiss."
   },
   {
     "id": "begruessung",
@@ -27,7 +29,8 @@
         "name": "Dr. Matthias Wilkes",
         "rolle": "Vorsitzender der Altstipendiaten der Konrad-Adenauer-Stiftung e. V."
       }
-    ]
+    ],
+    "beschreibung": "Der Vorsitzende der Altstipendiaten eröffnet die Jahrestagung und heißt alle Teilnehmenden in Hildesheim willkommen. Er stimmt auf die kommenden Tage ein."
   },
   {
     "id": "einfuehrung",
@@ -47,7 +50,8 @@
     "titel": "Kaffeepause",
     "beginn": "2027-05-06T14:30",
     "ende": "2027-05-06T15:00",
-    "ortId": "mariano-josephinum"
+    "ortId": "mariano-josephinum",
+    "beschreibung": "Kurze Pause bei Kaffee, um sich auszutauschen und durchzuatmen, bevor die Mitgliederversammlung beginnt."
   },
   {
     "id": "mitgliederversammlung",
@@ -55,7 +59,7 @@
     "beginn": "2027-05-06T15:00",
     "ende": "2027-05-06T17:00",
     "ortId": "mariano-josephinum",
-    "beschreibung": "Mitgliederversammlung des Vereins der Altstipendiaten der Konrad-Adenauer-Stiftung e. V."
+    "beschreibung": "Die Mitgliederversammlung des Vereins der Altstipendiaten der Konrad-Adenauer-Stiftung e. V. ist der Ort, an dem der Verein über seine Arbeit berichtet und die Mitglieder gemeinsam über Vereinsangelegenheiten beraten."
   },
   {
     "id": "partnerprogramm",
@@ -79,7 +83,8 @@
     "beginn": "2027-05-06T19:00",
     "ende": "2027-05-07T00:00",
     "spur": "rahmen",
-    "ortId": "knochenhaueramtshaus"
+    "ortId": "knochenhaueramtshaus",
+    "beschreibung": "Der Abend findet im Knochenhauer-Amtshaus am Historischen Marktplatz statt. Das Haus wurde 1529 erbaut, 1945 zerstört und von 1987 bis 1989 nach den originalen Plänen wieder aufgebaut. In Hildesheim wird es als „schönstes Fachwerkhaus der Welt“ gerühmt. Softgetränke, Wein und Bier sind inklusive, dazu gibt es ein Buffet."
   },
   {
     "id": "panel-europa-unter-druck",
@@ -313,7 +318,8 @@
     "titel": "Pause",
     "beginn": "2027-05-06T17:00",
     "ende": "2027-05-06T19:00",
-    "spur": "rahmen"
+    "spur": "rahmen",
+    "beschreibung": "Puffer für die Mitgliederversammlung, falls sie länger dauert, und Zeit zum Frischmachen und Umziehen für den Niedersächsischen Abend."
   },
   {
     "id": "ankommen-freitag",
