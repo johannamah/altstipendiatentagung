@@ -26,6 +26,7 @@ const lokale: Ort[] = (await getCollection("orte"))
     {lokale.map((lokal) => (
       <li class="karte">
         {lokal.hinweis && <p class="kueche">{lokal.hinweis}</p>}
+        {lokal.beschreibung && <p class="beschreibung">{lokal.beschreibung}</p>}
         <Ortsangabe ort={lokal} />
       </li>
     ))}
@@ -51,5 +52,11 @@ const lokale: Ort[] = (await getCollection("orte"))
     font-size: var(--schrift-klein);
     font-weight: 600;
     color: var(--akzent);
+  }
+
+  .beschreibung {
+    margin: 0 0 var(--raum-2);
+    font-size: var(--schrift-klein);
+    color: var(--text-leise);
   }
 </style>
