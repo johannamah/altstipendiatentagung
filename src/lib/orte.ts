@@ -18,6 +18,10 @@ export interface Ort {
   stadt: string;
   art: Ortsart;
   hinweis?: string;
+  /** Kurzbeschreibung in ein bis zwei Sätzen, z. B. bei Lokalen. */
+  beschreibung?: string;
+  telefon?: string;
+  web?: string;
   koordinaten?: { breite: number; laenge: number };
 }
 
