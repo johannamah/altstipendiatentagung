@@ -51,6 +51,10 @@ const orte = defineCollection({
     stadt: z.string().min(1),
     art: z.enum(["tagungsort", "exkursion", "uebernachtung", "rahmenprogramm", "gastronomie"]),
     hinweis: z.string().optional(),
+    /** Kurzbeschreibung in ein bis zwei Sätzen, z. B. bei Lokalen. */
+    beschreibung: z.string().optional(),
+    telefon: z.string().optional(),
+    web: z.url().optional(),
     koordinaten: z
       .object({
         breite: z.number().min(-90).max(90),
@@ -59,6 +63,7 @@ const orte = defineCollection({
       .optional(),
   }),
 });
+
 
 const programm = defineCollection({
   loader: file("src/content/programm.json"),
