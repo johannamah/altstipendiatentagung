@@ -48,3 +48,14 @@ describe("Dr. Annette Dorn-Baltes", () => {
     expect(Math.max(...kontakte.map((k) => k.reihenfolge))).toBe(dornBaltes?.reihenfolge);
   });
 });
+
+/** Seit dem Porträt von Ferdinand Meißner (13.12.2026) zeigt niemand im Orga-Team mehr Initialen. */
+describe("Orga-Team", () => {
+  it("hat für jede Person ein Porträt", () => {
+    const ohneBild = kontakte
+      .filter((k) => (k.gruppe ?? "orga") === "orga" && !k.bild)
+      .map((k) => k.name);
+
+    expect(ohneBild).toEqual([]);
+  });
+});
