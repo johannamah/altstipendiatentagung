@@ -39,6 +39,10 @@ const ersterOrt = ersterPunkt?.ortId ? orte.get(ersterPunkt.ortId) : undefined;
       {ersterPunkt.titel}
     </h2>
 
+    <p class="marken" data-anmeldung hidden={!ersterPunkt.anmeldungNoetig}>
+      <span class="marke">Anmeldung notwendig</span>
+    </p>
+
     <p class="weitere" data-weitere hidden />
 
     <p class="ort" data-ort hidden={ersterOrt === undefined}>
@@ -91,6 +95,23 @@ const ersterOrt = ersterPunkt?.ortId ? orte.get(ersterPunkt.ortId) : undefined;
     margin: 0 0 var(--raum-3);
     font-size: var(--schrift-h3);
     color: inherit;
+  }
+
+  /* Feste Farben: Die Karte ist in beiden Darstellungen blau, die Marke muss
+     darauf immer gleich lesbar sein. */
+  .marken {
+    margin: 0 0 var(--raum-3);
+  }
+
+  .marke {
+    display: inline-block;
+    padding: 2px var(--raum-2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b4e00;
+    background: #fff7e6;
+    border: 1px solid #f6d48a;
+    border-radius: 999px;
   }
 
   .weitere,
