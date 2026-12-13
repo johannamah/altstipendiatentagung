@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 
 /**
  * Anreden schreiben wir gross: Du, Dich, Dir, Dein ... und Ihr, Euch, Euer ...
- * (Wunsch des Orga-Teams vom 29.11.2026). Gesucht wird in allen Quellen, aus
+ * (Wunsch vom 29.11.2026). Gesucht wird in allen Quellen, aus
  * denen sichtbarer Text entsteht - auch in Meldungen, die erst ein Skript im
  * Browser setzt ("zu Eurem Programm hinzugefuegt").
  */
