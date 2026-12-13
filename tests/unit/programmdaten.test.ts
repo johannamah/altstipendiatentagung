@@ -263,3 +263,14 @@ describe("Treffpunkte laut Programmheft vom 28.11.2026", () => {
     );
   });
 });
+
+/** Überarbeiteter Beschreibungstext vom 13.12.2026; der Hannover-Hinweis bleibt. */
+describe("Exkursion in den Niedersächsischen Landtag", () => {
+  it("beschreibt Führung und Gespräch mit CDU-Abgeordneten im neuen Wortlaut", () => {
+    expect(exkursionen.get("exkursion-landtag")?.info?.split("\n\n")).toEqual([
+      "Wie entstehen politische Mehrheiten, wo verlaufen die Grenzen zwischen Kompromiss und Überzeugung und welchen Einfluss hat Europa auf die Landespolitik? Im Niedersächsischen Landtag blicken wir hinter die Kulissen parlamentarischer Entscheidungsprozesse und kommen mit CDU-Abgeordneten ins Gespräch.",
+      "Bei einer Führung durch das historische Leineschloss und den modernen Plenarsaal lernen wir die Arbeitsweise des Landesparlaments kennen. Anschließend diskutieren wir mit den Abgeordneten über aktuelle politische Herausforderungen, das Zusammenspiel von Landes-, Bundes- und Europapolitik sowie die Rolle der Opposition. Dabei stehen auch Fragen nach politischen Gestaltungsspielräumen, demokratischer Streitkultur und der Suche nach tragfähigen Kompromissen im Mittelpunkt.",
+      "Wer möchte, kann den späteren Nachmittag und Abend nutzen, um Hannover zu entdecken.",
+    ]);
+  });
+});
