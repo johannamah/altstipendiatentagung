@@ -4,12 +4,30 @@ import { getCollection } from "astro:content";
 import Basis from "../layouts/Basis.astro";
 import Seitenkopf from "../components/Seitenkopf.astro";
 import Ortsangabe from "../components/Ortsangabe.astro";
-import type { Ort } from "../lib/orte.ts";
+import { GASTROKATEGORIEN, type Ort } from "../lib/orte.ts";
 
 /** Empfehlungen aus orte.json (art "gastronomie"); bis 28.11.2026 ein Abschnitt auf "Hildesheim". */
 const lokale: Ort[] = (await getCollection("orte"))
   .map((eintrag) => ({ id: eintrag.id, ...eintrag.data }))
   .filter((ort) => ort.art === "gastronomie");
+
+/**
+ * Gruppen in fester Reihenfolge (siehe GASTROKATEGORIEN). Innerhalb einer Gruppe
+ * gilt die Reihenfolge in orte.json. Lokale ohne Kategorie stehen am Ende unter
+ * "Weitere Empfehlungen", damit keines verschwindet.
+ */
+const gruppen = [
+  ...GASTROKATEGORIEN.map((kategorie) => ({
+    id: kategorie.id as string,
+    titel: kategorie.titel,
+    lokale: lokale.filter((ort) => ort.kategorie === kategorie.id),
+  })),
+  {
+    id: "weitere",
+    titel: "Weitere Empfehlungen",
+    lokale: lokale.filter((ort) => !ort.kategorie),
+  },
+].filter((gruppe) => gruppe.lokale.length > 0);
 ---
 
 <Basis
@@ -22,18 +40,28 @@ const lokale: Ort[] = (await getCollection("orte"))
     einleitung="Rund um den Marktplatz und die Almstraße liegen zahlreiche Restaurants und Cafés. Tippt bei einem Lokal auf Google Maps oder Apple Karten, um Euch hinführen zu lassen."
   />
 
-  <ul class="lokale">
-    {lokale.map((lokal) => (
-      <li class="karte">
-        {lokal.hinweis && <p class="kueche">{lokal.hinweis}</p>}
-        {lokal.beschreibung && <p class="beschreibung">{lokal.beschreibung}</p>}
-        <Ortsangabe ort={lokal} />
-      </li>
-    ))}
-  </ul>
+  {gruppen.map((gruppe) => (
+    <section class="gruppe" aria-labelledby={`gruppe-${gruppe.id}`}>
+      <h2 id={`gruppe-${gruppe.id}`}>{gruppe.titel}</h2>
+
+      <ul class="lokale">
+        {gruppe.lokale.map((lokal) => (
+          <li class="karte">
+            {lokal.hinweis && <p class="kueche">{lokal.hinweis}</p>}
+            {lokal.beschreibung && <p class="beschreibung">{lokal.beschreibung}</p>}
+            <Ortsangabe ort={lokal} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </Basis>
 
 <style>
+  .gruppe + .gruppe {
+    margin-top: var(--raum-8);
+  }
+
   .lokale {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
