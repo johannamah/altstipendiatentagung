@@ -17,7 +17,7 @@
     "name": "Dr. Matthias Wilkes",
     "rolle": "Vorsitzender der Altstipendiaten der Konrad-Adenauer-Stiftung e. V., Landrat a. D.",
     "bild": "../assets/grussworte/matthias-wilkes.webp",
-    "bildnachweis": "[Quelle und Rechteinhaber eintragen]",
+    "bildnachweis": "Altstipendiaten der Konrad-Adenauer-Stiftung e. V.",
     "status": "bestaetigt",
     "absaetze": [
       "Liebe Mitglieder des ASeV, liebe Altstipendiatinnen und Altstipendiaten,",
@@ -32,11 +32,17 @@
     "id": "annegret-kramp-karrenbauer",
     "reihenfolge": 2,
     "name": "Annegret Kramp-Karrenbauer",
-    "rolle": "Vorsitzende der Konrad-Adenauer-Stiftung e. V.",
+    "rolle": "Vorsitzende der Konrad-Adenauer-Stiftung, Bundesministerin a. D.",
     "bild": "../assets/grussworte/annegret-kramp-karrenbauer.jpg",
-    "bildnachweis": "[Quelle und Rechteinhaber eintragen]",
-    "status": "platzhalter",
-    "absaetze": ["Das Grußwort folgt in Kürze."]
+    "bildnachweis": "Tobias Koch",
+    "status": "bestaetigt",
+    "absaetze": [
+      "Liebe Altstipendiatinnen und Altstipendiaten,",
+      "Ihre Jahrestagung führt Sie in diesem Jahr nach Hildesheim. Die Stadt verbindet ein reiches kulturelles Erbe mit einer lebendigen Gegenwart und bietet damit einen passenden Rahmen für Ihre traditionelle Tagung und den Austausch innerhalb der Gemeinschaft der Altstipendiatinnen und Altstipendiaten.",
+      "Wie die Stiftung lebt auch Ihr Netzwerk von Menschen, die bereit sind, Verantwortung zu übernehmen. Viele von Ihnen tun dies seit Jahren in Politik oder Wirtschaft, in Wissenschaft, Kultur oder Ehrenamt. Sie bringen Ihre Erfahrungen ein, stoßen Debatten an und setzen sich für den Zusammenhalt unserer Gesellschaft ein. Damit wirken Sie weit über Ihre Zeit als Stipendiatinnen und Stipendiaten hinaus.",
+      "Gerade in einer Zeit großer politischer und gesellschaftlicher Veränderungen kommt es auf Menschen an, die sich für Demokratie und Europa engagieren. Beides ist nicht selbstverständlich. Demokratie lebt vom Engagement ihrer Bürgerinnen und Bürger. Europa lebt davon, dass Menschen Verantwortung über nationale Grenzen hinaus wahrnehmen und gemeinsam nach Lösungen suchen. Als Altstipendiatinnen und Altstipendiaten leisten Sie dazu einen wichtigen Beitrag. Gerade die Verbindung unterschiedlicher Generationen, Berufe und Perspektiven macht die besondere Stärke Ihres Netzwerks aus.",
+      "Ich danke Ihnen für Ihr vielfältiges Engagement und wünsche Ihnen eine erfolgreiche Jahrestagung in Hildesheim mit interessanten Begegnungen und guten Gesprächen."
+    ]
   },
   {
     "id": "ingo-meyer",
