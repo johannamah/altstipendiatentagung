@@ -55,6 +55,8 @@ const orte = defineCollection({
     beschreibung: z.string().optional(),
     telefon: z.string().optional(),
     web: z.url().optional(),
+        /** Nur für art "gastronomie": Gruppe auf der Seite Essen & Trinken. */
+    kategorie: z.enum(["restaurant", "bar", "cafe", "imbiss"]).optional(),
     koordinaten: z
       .object({
         breite: z.number().min(-90).max(90),
