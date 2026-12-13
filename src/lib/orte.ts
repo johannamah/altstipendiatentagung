@@ -32,6 +32,7 @@ export interface Ort {
   beschreibung?: string;
   telefon?: string;
   web?: string;
+  kategorie?: Gastrokategorie;
   koordinaten?: { breite: number; laenge: number };
 }
 
