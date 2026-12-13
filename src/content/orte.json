@@ -114,47 +114,209 @@
     "art": "uebernachtung"
   },
   {
-    "id": "scharfe-ecke",
-    "name": "Zur Scharfen Ecke",
-    "stadt": "Hildesheim",
-    "art": "gastronomie",
-    "hinweis": "deutsche Küche"
-  },
-  {
-    "id": "kupferschmiede",
-    "name": "Gasthof Kupferschmiede",
-    "stadt": "Hildesheim",
-    "art": "gastronomie",
-    "hinweis": "deutsche Küche"
-  },
-  {
     "id": "schlegels-weinstube",
     "name": "Schlegel's Weinstube",
+    "adresse": "Am Steine 4",
+    "plz": "31134",
     "stadt": "Hildesheim",
     "art": "gastronomie",
-    "hinweis": "regionale Küche"
+    "hinweis": "deutsches Restaurant",
+    "beschreibung": "Weinstube mit gehobener Küche in einem alten Fachwerkhaus mit gemütlichem Ambiente.",
+    "telefon": "05121 33133",
+    "web": "https://www.schlegels-weinstuben.de/"
+  },
+  {
+    "id": "da-filippo",
+    "name": "Da Filippo",
+    "adresse": "Dammstraße 10",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "italienisches Restaurant",
+    "beschreibung": "Sehr gute, authentische italienische Küche mit selbstgemachter Pasta, auch aus dem Parmesanlaib, und Pizza aus dem Steinofen.",
+    "telefon": "05121 37671",
+    "web": "https://www.dafilippo-hildesheim.de/"
+  },
+  {
+    "id": "bestia",
+    "name": "BESTIA Vera Pizza Napoletana",
+    "adresse": "Annenstraße 22-24",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "neapolitanisches Restaurant",
+    "beschreibung": "Sehr gute Pizzeria mit leckeren Pizzakreationen und hochwertigen Zutaten.",
+    "telefon": "05121 9812315",
+    "web": "https://www.bestia.pizza/"
+  },
+  {
+    "id": "dorado-steak-house",
+    "name": "Dorado Steak House",
+    "adresse": "Almsstraße 5",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "Steakhaus",
+    "beschreibung": "Hochwertige Fleischgerichte mit gutem Service.",
+    "telefon": "05121 9898048",
+    "web": "http://www.dorado-steak-house.de/"
   },
   {
     "id": "amadeus",
-    "name": "Amadeus Café & Restaurant",
+    "name": "Amadeus",
+    "adresse": "Marktstraße 17",
+    "plz": "31134",
     "stadt": "Hildesheim",
     "art": "gastronomie",
-    "hinweis": "Café und Restaurant"
+    "hinweis": "deutsche Küche",
+    "beschreibung": "Deutsche Küche mit Pizza, Schnitzel sowie veganen und vegetarischen Gerichten.",
+    "telefon": "05121 69816060",
+    "web": "https://www.amadeus-hildesheim.de/"
   },
   {
     "id": "india-haus",
-    "name": "India Haus Hildesheim",
+    "name": "Indiahaus Hildesheim",
+    "adresse": "Schuhstraße 52",
+    "plz": "31134",
     "stadt": "Hildesheim",
     "art": "gastronomie",
-    "hinweis": "indische Küche"
+    "hinweis": "indische Küche",
+    "telefon": "05121 2893783",
+    "web": "https://www.50b.de/indiahaus/hildesheim/hi.htm.htm"
   },
   {
-    "id": "tasca-arcada",
-    "name": "Café Bar Tasca Arcada",
+    "id": "apollon",
+    "name": "Apollon",
+    "adresse": "Bahnhofsallee 11",
+    "plz": "31134",
     "stadt": "Hildesheim",
     "art": "gastronomie",
-    "hinweis": "Café und Bar"
+    "hinweis": "griechische Küche",
+    "telefon": "05121 134699"
   },
+  {
+    "id": "sorgenfrei-bar",
+    "name": "Sorgenfrei.BAR",
+    "adresse": "Dammstraße 16",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "Bar",
+    "beschreibung": "Liebevolle kleine Bar mit ausgefallenen Cocktails und hochwertigen Getränken mit selbst angesetzten Zutaten.",
+    "telefon": "05121 2946594",
+    "web": "https://www.sorgenfrei-bar.de/"
+  },
+  {
+    "id": "van-der-valk-bar",
+    "name": "Van der Valk Hotel Bar",
+    "adresse": "Gerberstraße",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "Hotelbar",
+    "telefon": "05121 3000",
+    "web": "https://hildesheim.vandervalk.de/restaurant-und-bar"
+  },
+  {
+    "id": "potters",
+    "name": "Potters",
+    "adresse": "Friesenstraße 17",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "Bar",
+    "telefon": "05121 7560545",
+    "web": "https://potters.de/"
+  },
+  {
+    "id": "cafe-frida-city",
+    "name": "Café Frida City",
+    "adresse": "Osterstraße 6",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "Café",
+    "beschreibung": "Gutes Frühstück und leckerer Brunch.",
+    "telefon": "05121 2824120",
+    "web": "https://www.cafe-frida.de/"
+  },
+  {
+    "id": "villa-cafe",
+    "name": "Villa Café",
+    "adresse": "Hoher Weg 34",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "Café",
+    "beschreibung": "Leckeres Frühstück und Brunch sowie guter Kaffee und Matcha.",
+    "telefon": "05121 2811237",
+    "web": "https://www.villacafe.de/"
+  },
+  {
+    "id": "das-kleine-roestwerk",
+    "name": "Das kleine Röstwerk",
+    "adresse": "Andreasplatz 20",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "Café",
+    "beschreibung": "Café mit leckerem Kaffee sowie verschiedenen Torten und Kuchen.",
+    "telefon": "05121 9891040",
+    "web": "https://www.daskleineroestwerk.de/"
+  },
+  {
+    "id": "le-garcon",
+    "name": "Le Garcon",
+    "adresse": "Hoher Weg 4",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "Café",
+    "telefon": "05121 8752481"
+  },
+  {
+    "id": "routine-cafe",
+    "name": "routine Café",
+    "adresse": "Hoher Weg 11",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "Café",
+    "web": "https://www.instagram.com/routine_hildesheim/"
+  },
+  {
+    "id": "mademoiselle-cafe",
+    "name": "Mademoiselle Café",
+    "adresse": "Kurzer Hagen 3",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "Café",
+    "telefon": "05121 6751589",
+    "web": "https://cafe-mademoiselle-hildesheim.eatbu.com/?lang=de"
+  },
+  {
+    "id": "lawinia",
+    "name": "Lawinia",
+    "adresse": "Scheelenstraße 15",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "Imbiss für den schnellen Hunger",
+    "beschreibung": "Für einen leckeren Döner.",
+    "telefon": "05121 8750341"
+  },
+  {
+    "id": "mr-lecker",
+    "name": "Mr. Lecker",
+    "adresse": "Bahnhofsallee 34",
+    "plz": "31134",
+    "stadt": "Hildesheim",
+    "art": "gastronomie",
+    "hinweis": "Imbiss für den schnellen Hunger",
+    "beschreibung": "Sehr gutes Shawarma.",
+    "telefon": "05121 9326303"
+  }
   {
     "id": "knochenhaueramtshaus",
     "name": "Knochenhauer-Amtshaus",
