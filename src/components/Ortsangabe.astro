@@ -7,6 +7,7 @@ import {
   vollstaendigeAdresse,
   type Ort,
 } from "../lib/orte.ts";
+import { telefonVerweis } from "../lib/text.ts";
 
 /**
  * Ort mit Adresse und Weiterleitung an die Karten-App.
@@ -56,6 +57,22 @@ const genau = istGenauBestimmt(ort);
         <span>Apple Karten</span>
         <span class="nur-vorlesen">– {ort.name} – öffnet in neuem Tab</span>
       </a>
+
+      {ort.telefon && (
+        <a href={telefonVerweis(ort.telefon)}>
+          <Ikone name="phone" />
+          <span>Anrufen</span>
+          <span class="nur-vorlesen">– {ort.name} – {ort.telefon}</span>
+        </a>
+      )}
+
+      {ort.web && (
+        <a href={ort.web} target="_blank" rel="noopener">
+          <Ikone name="globe" />
+          <span>Website</span>
+          <span class="nur-vorlesen">– {ort.name} – öffnet in neuem Tab</span>
+        </a>
+      )}
 
       {/* Braucht JavaScript und wird erst davon eingeblendet. */}
       <button class="kopieren" type="button" data-adresse={`${ort.name}, ${adresse}`} hidden>
