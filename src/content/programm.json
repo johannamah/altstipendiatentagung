@@ -7,7 +7,7 @@
     "spur": "rahmen",
     "ortId": "deseo",
     "optional": true,
-    "anmeldungNoetig": true,
+    "hinweis": "Anmeldung notwendig.",
     "beschreibung": "Der Get Together am Vorabend ist der lockere Auftakt unserer Tagung: In ungezwungener Atmosphäre könnt Ihr bei einem Getränk bekannte Gesichter wiedertreffen und ins Gespräch kommen. Damit wir vorab für alle reservieren können, meldet Euch bitte über das Anmeldeformular dafür an."
   },
   {
@@ -44,7 +44,7 @@
         "rolle": "Vorsitzende der Konrad-Adenauer-Stiftung e. V."
       }
     ],
-    "beschreibung": "Mit dem Auftakt zum Tagungsmotto „Demokratie leben – Europa gestalten“ beginnt das inhaltliche Programm. Die Vorsitzende der Konrad-Adenauer-Stiftung führt in das Thema der Tagung ein."
+    "beschreibung": "Der Auftakt greift direkt das Tagungsmotto auf und bildet so den Übergang in unser inhaltliches Programm. Die Vorsitzende der Konrad-Adenauer-Stiftung, Annegret Kramp-Karrenbauer, führt uns in das Thema der Tagung ein."
   },
   {
     "id": "kaffeepause-donnerstag",
@@ -116,7 +116,7 @@
     "beginn": "2027-05-07T11:30",
     "ende": "2027-05-07T12:30",
     "ortId": "mariano-josephinum",
-    "beschreibung": "Vor dem Start der Exkursionen gibt es einen Stehimbiss zur Stärkung. Danach brechen alle zu ihren gewählten Exkursionen auf."
+    "beschreibung": "Vor dem Start der Exkursionen gibt es einen Stehimbiss zur Stärkung. Danach brechen alle zu ihren gewählten Exkursionen auf. Weitere Informationen zu den Exkursionen entnehmt Ihr bitte der jeweiligen Exkursion, für die Ihr eingeteilt wurdet."
   },
   {
     "id": "exkursion-dom",
@@ -271,7 +271,7 @@
     "beginn": "2027-05-08T17:00",
     "ende": "2027-05-08T19:00",
     "spur": "rahmen",
-    "beschreibung": "Zeit, sich für den Festabend umzuziehen und frisch zu machen. Anschließend folgt der Transfer zur Halle39."
+    "beschreibung": "Zeit, sich für den Festabend umzuziehen und frisch zu machen. Anschließend folgt der Transfer zur Halle39. Abholort wird noch bekannt gegeben."
   },
   {
     "id": "festabend",
@@ -280,7 +280,7 @@
     "ende": "2027-05-09T03:00",
     "spur": "rahmen",
     "ortId": "halle39",
-    "beschreibung": "Der Festabend in der Halle39 ist der festliche Höhepunkt der Tagung. Hier kommen alle noch einmal zusammen und lassen den Samstag in geselliger Runde ausklingen."
+    "beschreibung": "Unser Festabend in der Halle39 ist der festliche Höhepunkt der Tagung. Hier kommen alle noch einmal einen Abend zusammen und lassen den Samstag in geselliger Runde ausklingen. Die Kleiderordnung ist festlich, es gibt aber kein spezielles Motto."
   },
   {
     "id": "panel-was-haelt-uns-zusammen",
@@ -313,7 +313,7 @@
         "rolle": "evangelisch"
       }
     ],
-    "beschreibung": "Vor der Verabschiedung kommen alle zu einem ökumenischen Gottesdienst im Dom Mariä Himmelfahrt zusammen."
+    "beschreibung": "Als traditionellen Abschluss der Jahrestagung kommen alle zu einem ökumenischen Gottesdienst im Dom Mariä Himmelfahrt zusammen."
   },
   {
     "id": "verabschiedung",
@@ -321,7 +321,7 @@
     "zeitHinweis": "ab 13:15 Uhr",
     "beginn": "2027-05-09T13:15",
     "spur": "rahmen",
-    "beschreibung": "Zum Abschluss der Tagung verabschieden wir uns voneinander und treten die Rückreise an."
+    "beschreibung": "Schön, dass Ihr dabei wart! Wir hoffen, dass Ihr eine gute Zeit in Hildesheim hattet, und freuen uns schon aufs nächste Jahr!"
   },
   {
     "id": "pause-donnerstag",
