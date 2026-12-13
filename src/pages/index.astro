@@ -32,6 +32,7 @@ const kartendaten = {
       zeitHinweis: punkt.zeitHinweis,
       ort: punkt.ortId ? (orte.get(punkt.ortId)?.name ?? null) : null,
       raum: punkt.raum ?? null,
+      anmeldungNoetig: punkt.anmeldungNoetig ?? false,
     })),
 };
 ---
@@ -108,7 +109,7 @@ const kartendaten = {
          Stattdessen sagt die Karte, was Sache ist. */
       feld("lage-text")!.textContent = "Jahrestagung 2027";
       feld("titel")!.textContent = "Die Tagung ist beendet.";
-      for (const name of ["vorlauf", "gross", "weitere", "ort", "zeit", "ziel"]) {
+      for (const name of ["vorlauf", "gross", "anmeldung", "weitere", "ort", "zeit", "ziel"]) {
         feld(name)?.setAttribute("hidden", "");
       }
     } else {
@@ -143,6 +144,7 @@ const kartendaten = {
       vorlaufMarke.textContent = ziel.beginn ? `· ${ziel.beginn.slice(11, 16)} Uhr` : "";
 
       feld("titel")!.textContent = ziel.titel;
+      feld("anmeldung")!.hidden = !ziel.anmeldungNoetig;
 
       /* Am Freitag laufen sieben Exkursionen gleichzeitig - wer nur eine sieht,
          haelt sie fuer das Programm. */
