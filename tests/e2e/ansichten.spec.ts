@@ -189,6 +189,20 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     await expect(page.getByRole("link", { name: /Google Maps/ })).toHaveCount(18);
   });
 
+  /**
+   * Regression 13.12.2026: Mit dem neuen Link "Anrufen" las der Screenreader
+   * beim Google-Maps-Link die Telefonnummer vor statt "öffnet in neuem Tab".
+   */
+  test("Kartenlinks kündigen den neuen Tab an, nicht die Telefonnummer", async ({ page }) => {
+    await page.goto("/essen-trinken");
+
+    const karten = page.getByRole("link", { name: /Google Maps/ });
+    await expect(karten.first()).toBeVisible();
+    for (const link of await karten.all()) {
+      await expect(link).toHaveAccessibleName(/– öffnet in neuem Tab$/);
+    }
+  });
+
   test("Hildesheim führt die Restaurants nicht mehr doppelt", async ({ page }) => {
     await page.goto("/hildesheim");
 
