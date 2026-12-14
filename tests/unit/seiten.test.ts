@@ -76,7 +76,8 @@ describe("Platzhalter", () => {
 
   it("werden in den Inhaltsdaten als eckige Klammern gefuehrt", () => {
     const exkursionen = readFileSync(`${inhalte}/exkursionen.json`, "utf8");
-    expect(exkursionen).toContain("[Treffpunkt einfügen");
+    // Seit 14.12.2026 sind alle Treffpunkte eingetragen; offen sind z. B. Anreiseinfos.
+    expect(exkursionen).toMatch(/\[[^\]]+ einfügen\]/);
   });
 
   it.each(["kontakt"])("%s.astro erkennt Platzhalter und blendet sie aus", (seite) => {

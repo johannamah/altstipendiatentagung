@@ -1,8 +1,15 @@
+import { readFileSync } from "node:fs";
+
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 import { SEITENBEREICHE } from "../../src/daten/bereiche.ts";
 import { erwarteKeinSeitenScroll } from "./hilfen.ts";
+
+/** Kontakte aus den Inhaltsdaten - die Erwartung folgt dem, was dort freigegeben ist. */
+const KONTAKTE = JSON.parse(
+  readFileSync(new URL("../../src/content/kontakte.json", import.meta.url), "utf8"),
+) as { name: string; telefon?: string; email?: string }[];
 
 /**
  * Der Fehler, den diese Tests verhindern sollen: Acht Kacheln der Startseite
@@ -189,6 +196,20 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     await expect(page.getByRole("link", { name: /Google Maps/ })).toHaveCount(18);
   });
 
+  /**
+   * Regression 13.12.2026: Mit dem neuen Link "Anrufen" las der Screenreader
+   * beim Google-Maps-Link die Telefonnummer vor statt "öffnet in neuem Tab".
+   */
+  test("Kartenlinks kündigen den neuen Tab an, nicht die Telefonnummer", async ({ page }) => {
+    await page.goto("/essen-trinken");
+
+    const karten = page.getByRole("link", { name: /Google Maps/ });
+    await expect(karten.first()).toBeVisible();
+    for (const link of await karten.all()) {
+      await expect(link).toHaveAccessibleName(/– öffnet in neuem Tab$/);
+    }
+  });
+
   test("Hildesheim führt die Restaurants nicht mehr doppelt", async ({ page }) => {
     await page.goto("/hildesheim");
 
@@ -294,20 +315,33 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
   });
 
   /**
-   * Telefon und E-Mail gibt es nur für die drei Ansprechpersonen. Bei allen
-   * anderen steht nichts - kein "noch nicht hinterlegt", das auf etwas warten
-   * ließe, das nicht kommt.
+   * Telefon und E-Mail stehen genau bei den Personen, die sie freigegeben
+   * haben. Bei allen anderen steht nichts - kein "noch nicht hinterlegt", das
+   * auf etwas warten ließe, das nicht kommt. Wer freigegeben hat, steht in
+   * kontakte.json; Platzhalter in eckigen Klammern gelten als nicht hinterlegt.
+   * (Seit 13.12.2026 hat z. B. auch Johanna Mahler ihre Daten eingetragen.)
    */
-  test("Kontakt nennt Telefon und E-Mail nur bei den Ansprechpersonen", async ({ page }) => {
+  test("Kontakt verlinkt Telefon und E-Mail genau dort, wo sie hinterlegt sind", async ({
+    page,
+  }) => {
     await page.goto("/kontakt");
 
+    const hinterlegt = (wert?: string) => wert !== undefined && !wert.startsWith("[");
     const person = (name: string) =>
       page.getByRole("listitem").filter({ has: page.getByRole("heading", { name }) });
-    for (const name of ["Konstantin Gerbrich", "Torben Burdorf", "Pia Gerbrich"]) {
-      await expect(person(name).getByRole("link", { name: /@/ }), name).toHaveCount(1);
-      await expect(person(name).getByRole("link", { name: /\d{3}/ }), name).toHaveCount(1);
+    const mitDaten = KONTAKTE.filter((k) => hinterlegt(k.telefon) || hinterlegt(k.email));
+    // Ohne diese Grenze prüfte der Test bei leeren Daten nichts mehr.
+    expect(mitDaten.length).toBeGreaterThanOrEqual(3);
+
+    for (const { name, telefon, email } of KONTAKTE) {
+      const links = person(name).getByRole("link");
+      await expect(links.and(page.locator('[href^="tel:"]')), name).toHaveCount(
+        hinterlegt(telefon) ? 1 : 0,
+      );
+      await expect(links.and(page.locator('[href^="mailto:"]')), name).toHaveCount(
+        hinterlegt(email) ? 1 : 0,
+      );
     }
-    await expect(person("Johanna Mahler").getByRole("link")).toHaveCount(0);
   });
 
   test("Kontakt zeigt den Tagungsort", async ({ page }) => {

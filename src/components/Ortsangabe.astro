@@ -49,9 +49,7 @@ const genau = istGenauBestimmt(ort);
       <a href={googleMapsVerweis(ort)} target="_blank" rel="noopener">
         <Ikone name="globe" />
         <span>Google Maps</span>
-                  <span class="nur-vorlesen">
-            – {ort.name} – {ort.telefon}
-          </span>
+        <span class="nur-vorlesen">– {ort.name} – öffnet in neuem Tab</span>
       </a>
 
       <a href={appleKartenVerweis(ort)} target="_blank" rel="noopener">
@@ -64,7 +62,9 @@ const genau = istGenauBestimmt(ort);
         <a href={telefonVerweis(ort.telefon)}>
           <Ikone name="phone" />
           <span>Anrufen</span>
-          <span class="nur-vorlesen">– {ort.name} – {ort.telefon}</span>
+          <span class="nur-vorlesen">
+            – {ort.name} – {ort.telefon}
+          </span>
         </a>
       )}
 

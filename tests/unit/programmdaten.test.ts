@@ -286,3 +286,58 @@ describe("Podium „Nie wieder?“", () => {
     });
   });
 });
+
+/** Änderungen vom 14.12.2026 (Programmheft vom selben Tag und Vorgaben des Orga-Teams). */
+describe("Programm und Exkursionen vom 14.12.2026", () => {
+  const punkt = (id: string) => punkte.find((p) => p.id === id);
+  const MJ = /^Treffpunkt: vor dem Eingang des Mariano-Josephinums\./;
+
+  it("führt am Sonntag zu Fuß zum Gottesdienst im Dom", () => {
+    const weg = punkte.find((p) => p.titel === "Zu Fuß zum Dom Mariä Himmelfahrt");
+
+    expect(weg).toMatchObject({
+      beginn: "2027-05-09T12:00",
+      ende: "2027-05-09T12:15",
+      spur: "rahmen",
+    });
+    expect(punkt("gottesdienst")?.beginn).toBe(weg?.ende);
+  });
+
+  it("nennt bei helo sports Treffpunkt und gemeinsamen Transfer", () => {
+    expect(punkt("exkursion-mittelstand")?.hinweis).toMatch(MJ);
+    expect(punkt("exkursion-mittelstand")?.hinweis).toMatch(/Gemeinsamer Transfer/);
+  });
+
+  it("nennt bei Stadtführung I die Dauer neben dem Treffpunkt", () => {
+    expect(punkt("exkursion-stadt")?.hinweis).toMatch(MJ);
+    expect(punkt("exkursion-stadt")?.hinweis).toMatch(/Dauer: 90 Minuten\./);
+  });
+
+  /** 120 Minuten wie im Programmheft vom 14.12.2026 (Rückfrage beim Orga-Team). */
+  it("nennt bei Stadtführung II die Dauer neben dem Treffpunkt", () => {
+    expect(punkt("exkursion-stadt-2")?.hinweis).toMatch(MJ);
+    expect(punkt("exkursion-stadt-2")?.hinweis).toMatch(/Dauer: 120 Minuten\./);
+  });
+
+  it("nennt beim Hof Riepl-Bauer den Treffpunkt am Mariano-Josephinum", () => {
+    expect(punkt("exkursion-landwirtschaft")?.hinweis).toMatch(MJ);
+  });
+
+  it("nennt bei Bosch Treffpunkt und gemeinsamen Transfer mit dem ÖPNV", () => {
+    expect(punkt("exkursion-bosch")?.hinweis).toMatch(MJ);
+    expect(punkt("exkursion-bosch")?.hinweis).toMatch(/Gemeinsamer Transfer mit dem ÖPNV/);
+  });
+
+  /** Format wie bei den anderen Exkursionen: Treffpunkt im Hinweis, nicht im Text. */
+  it("nennt bei „Glaube, Werte, Europa“ den Treffpunkt im Hinweis", () => {
+    expect(punkt("exkursion-dom")?.hinweis).toMatch(/^Treffpunkt: am Domhof\./);
+  });
+
+  it("nennt Treffpunkt und Dauer nirgends doppelt im Beschreibungstext", () => {
+    const doppelt = [...exkursionen.values()]
+      .filter((e) => /Treffpunkt|Dauer:/.test(e.info ?? ""))
+      .map((e) => e.id);
+
+    expect(doppelt).toEqual([]);
+  });
+});

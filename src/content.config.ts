@@ -55,7 +55,7 @@ const orte = defineCollection({
     beschreibung: z.string().optional(),
     telefon: z.string().optional(),
     web: z.url().optional(),
-        /** Nur für art "gastronomie": Gruppe auf der Seite Essen & Trinken. */
+    /** Nur für art "gastronomie": Gruppe auf der Seite Essen & Trinken. */
     kategorie: z.enum(["restaurant", "bar", "cafe", "imbiss"]).optional(),
     koordinaten: z
       .object({
@@ -65,7 +65,6 @@ const orte = defineCollection({
       .optional(),
   }),
 });
-
 
 const programm = defineCollection({
   loader: file("src/content/programm.json"),

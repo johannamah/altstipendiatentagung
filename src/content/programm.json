@@ -124,7 +124,8 @@
     "beginn": "2027-05-07T12:30",
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
-    "ortId": "dom"
+    "ortId": "dom",
+    "hinweis": "Treffpunkt: am Domhof. Ansprechperson: Prof. Dr. Jörg Bölling."
   },
   {
     "id": "exkursion-landwirtschaft",
@@ -133,7 +134,7 @@
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
     "ortId": "hof-riepl-bauer",
-    "hinweis": "Treffpunkt, Transfer und Ansprechperson werden noch bekanntgegeben."
+    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums. Transfer und Ansprechperson werden noch bekanntgegeben."
   },
   {
     "id": "exkursion-stadt",
@@ -142,7 +143,7 @@
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
     "ortId": "mariano-josephinum",
-    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums."
+    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums. Dauer: 90 Minuten."
   },
   {
     "id": "exkursion-stadt-2",
@@ -151,7 +152,7 @@
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
     "ortId": "mariano-josephinum",
-    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums."
+    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums. Dauer: 120 Minuten."
   },
   {
     "id": "exkursion-ndr",
@@ -168,7 +169,8 @@
     "beginn": "2027-05-07T12:30",
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
-    "ortId": "helo-sports"
+    "ortId": "helo-sports",
+    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums. Gemeinsamer Transfer zu helo sports."
   },
   {
     "id": "exkursion-bosch",
@@ -177,7 +179,7 @@
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
     "ortId": "bosch",
-    "hinweis": "Zugang und Treffpunkt werden noch bekanntgegeben."
+    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums. Gemeinsamer Transfer mit dem ÖPNV. Details und Ansprechpersonen werden noch bekanntgegeben."
   },
   {
     "id": "exkursion-hennies",
@@ -295,6 +297,14 @@
         "rolle": "Bundespräsident a. D."
       }
     ]
+  },
+  {
+    "id": "fussweg-dom-sonntag",
+    "titel": "Zu Fuß zum Dom Mariä Himmelfahrt",
+    "beginn": "2027-05-09T12:00",
+    "ende": "2027-05-09T12:15",
+    "spur": "rahmen",
+    "beschreibung": "Zu Fuß geht es zum Dom Mariä Himmelfahrt, wo anschließend der ökumenische Gottesdienst stattfindet."
   },
   {
     "id": "gottesdienst",
