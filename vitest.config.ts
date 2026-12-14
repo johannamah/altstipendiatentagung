@@ -1,6 +1,7 @@
+/// <reference types="vitest/config" />
 import { availableParallelism, totalmem } from "node:os";
 
-import { defineConfig } from "vitest/config";
+import { getViteConfig } from "astro/config";
 
 /**
  * Parallele Testprozesse nach Arbeitsspeicher begrenzen: etwa einer je 0,8 GB.
@@ -13,7 +14,11 @@ import { defineConfig } from "vitest/config";
 const nachSpeicher = Math.max(1, Math.floor(totalmem() / 800_000_000));
 const nachKernen = Math.max(1, availableParallelism() - 1);
 
-export default defineConfig({
+/**
+ * getViteConfig: Vitest uebersetzt damit auch .astro-Dateien, sodass
+ * Komponententests sie mit eigenen Testdaten rendern koennen (Container API).
+ */
+export default getViteConfig({
   test: {
     // Playwright-Tests laufen ueber `npm run test:e2e`, nicht ueber Vitest.
     include: ["tests/unit/**/*.test.ts"],

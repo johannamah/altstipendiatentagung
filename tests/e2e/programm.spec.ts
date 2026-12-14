@@ -129,16 +129,9 @@ test("ein Programmpunkt laesst sich aufklappen und zeigt dann mehr", async ({ pa
   await expect(punkt.getByRole("button", { name: /Merken/ })).toBeVisible();
 });
 
-/**
- * Ohne Beschreibung soll dastehen, dass keine vorliegt - eine leere Flaeche
- * laesst offen, ob der Text fehlt oder die Anwendung kaputt ist (Regel 23).
- */
-test("benennt eine fehlende Beschreibung", async ({ page }) => {
-  const punkt = page.locator('.punkt[data-id="kaffeepause-donnerstag"]');
-  await punkt.locator("summary").click();
-
-  await expect(punkt.getByText("Zu diesem Punkt liegt noch keine Beschreibung vor.")).toBeVisible();
-});
+// "Benennt eine fehlende Beschreibung" (Regel 23) prüft seit 14.12.2026
+// tests/unit/programmpunkt.test.ts mit eigenen Testdaten: Im echten Programm
+// hat inzwischen jeder Punkt eine Beschreibung.
 
 test("die Titel bleiben Ueberschriften, auch zugeklappt", async ({ page }) => {
   // Ohne das verlieren Screenreader die Ueberschriftennavigation im Programm.
