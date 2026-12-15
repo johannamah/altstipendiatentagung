@@ -1,7 +1,7 @@
 # Jahrestagung 2027 – Veranstaltungsapp des ASeV
 
 Veranstaltungsapp für die Jahrestagung der **Altstipendiaten der
-Konrad-Adenauer-Stiftung e. V.** vom 5.–9. Mai 2027 in Hildesheim: Programm,
+Konrad-Adenauer-Stiftung e. V.** vom 6.–9. Mai 2027 in Hildesheim: Programm,
 Anmeldung, Unterbringung, Informationen zu Stadt und Tagungsort, FAQ, Fotos und
 Kontakt.
 

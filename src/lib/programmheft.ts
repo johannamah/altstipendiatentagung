@@ -4,7 +4,7 @@
  * (Programm, Anmeldung) noch die FAQ-Antwort dazu: kein Verweis ins Leere.
  *
  * Seit 28.11.2026 liegt dort das Programmheft, auf Wunsch des Orga-Teams schon
- * vor der Endfassung; aktuell die Fassung vom 14.12.2026. Die privaten
+ * vor der Endfassung; aktuell die Fassung vom 15.12.2026. Die privaten
  * Mobilnummern der beiden Gaestebegleiterinnen sind daraus entfernt (echte
  * Schwaerzung, nicht nur ueberdeckt) - das Repository ist oeffentlich. Bei
  * jeder neuen Fassung aus src/assets/programm/ ist das zu wiederholen.

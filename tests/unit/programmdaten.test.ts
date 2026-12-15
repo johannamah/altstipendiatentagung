@@ -48,7 +48,10 @@ const exkursionen = new Map(
   ]),
 );
 
-/** Die Tagung laeuft vom 5. bis 9. Mai 2027. Der Festabend endet am 9. um 03:00 Uhr. */
+/**
+ * Die Tagung laeuft vom 6. bis 9. Mai 2027; am 5. Mai liegt nur das optionale Get
+ * Together. Das Programm beginnt deshalb am 5. Der Festabend endet am 9. um 03:00 Uhr.
+ */
 const ERSTER_TAG = "2027-05-05";
 const LETZTER_TAG = "2027-05-09";
 

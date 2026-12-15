@@ -46,7 +46,8 @@ describe("Grußwort von Annegret Kramp-Karrenbauer", () => {
 });
 
 /**
- * Bildnachweise laut den Grusswort-Texten vom 13.12.2026. Beim Portraet von
+ * Bildnachweise laut den Grusswort-Texten vom 13.12.2026, fuer Ingo Meyer laut
+ * Programmheft vom 15.12.2026 ("© Stadt Hildesheim"). Beim Portraet von
  * Annegret Kramp-Karrenbauer verlangt der Fotograf den Urhebervermerk
  * ausdruecklich (Paragraf 13 UrhG, so in den Metadaten des Fotos).
  */
@@ -54,8 +55,17 @@ describe("Bildnachweise der Grußworte", () => {
   it.each([
     ["annegret-kramp-karrenbauer", "Tobias Koch"],
     ["matthias-wilkes", "Altstipendiaten der Konrad-Adenauer-Stiftung e. V."],
+    ["ingo-meyer", "Stadt Hildesheim"],
   ])("%s: %s", (id, nachweis) => {
     expect(grusswort(id)?.bildnachweis).toBe(nachweis);
+  });
+
+  it("kein gezeigtes Porträt steht ohne Bildnachweis da", () => {
+    const ohne = grussworte
+      .filter((g) => g.bild && g.status === "bestaetigt")
+      .filter((g) => !g.bildnachweis || g.bildnachweis.startsWith("["))
+      .map((g) => g.id);
+    expect(ohne).toEqual([]);
   });
 
   /**
