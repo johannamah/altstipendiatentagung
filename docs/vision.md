@@ -24,7 +24,8 @@ liegen nur im Arbeitsspeicher der Sitzung, Inhalte stecken als Literale im Code,
 die von `AGENTS.md` geforderten Prüfungen (Linting, Typprüfung, Unit-Tests, Build)
 lassen sich auf eine einzelne HTML-Datei nicht sinnvoll anwenden.
 
-Die Tagung findet vom **5.–9. Mai 2027 in Hildesheim** statt. Der Termin ist fix und
+Die Tagung findet vom **6.–9. Mai 2027 in Hildesheim** statt (am 5. Mai nur ein
+optionales Get Together am Vorabend). Der Termin ist fix und
 nicht verhandelbar; er ist die härteste Randbedingung des Projekts.
 
 ## 2. Zielbild in einem Satz

@@ -484,7 +484,7 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     await expect(page.getByText(/folgt in Kürze|Lorem ipsum|Beispieltext/)).toHaveCount(0);
   });
 
-  /** Urhebervermerk unter dem Grußwort; ohne bekannten Nachweis steht keiner. */
+  /** Urhebervermerk unter jedem Porträt; ein Platzhalter ("[...]") erscheint nie. */
   test("Begrüßung nennt die Bildnachweise", async ({ page }) => {
     await page.goto("/begruessung");
 
@@ -494,7 +494,8 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     await expect(grusswortVon(page, "Dr. Matthias Wilkes")).toContainText(
       "Bild: © Altstipendiaten der Konrad-Adenauer-Stiftung e. V.",
     );
-    await expect(grusswortVon(page, "Dr. Ingo Meyer").getByText(/^Bild:/)).toHaveCount(0);
+    await expect(grusswortVon(page, "Dr. Ingo Meyer")).toContainText("Bild: © Stadt Hildesheim");
+    await expect(page.getByText(/^Bild: © \[/)).toHaveCount(0);
   });
 
   /** Das Orga-Team steht ohne Bild, die drei Grußworte mit Porträt. */

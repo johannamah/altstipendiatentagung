@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
 
 test("zeigt Titel, Termin und alle Bereiche", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Altstipendiatentagung 2027");
-  await expect(page.getByText("5.–9. Mai 2027 · Hildesheim")).toBeVisible();
+  await expect(page.getByText("6.–9. Mai 2027 · Hildesheim")).toBeVisible();
 
   const bereiche = page.getByRole("navigation", { name: "Bereiche" });
 
