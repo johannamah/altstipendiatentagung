@@ -168,7 +168,8 @@ describe("Programmdaten", () => {
     // Konzert seit 16.12.2026 in der Basilika St. Godehard (Notiz des Orga-Teams).
     ["konzert", "2027-05-08T15:30", "2027-05-08T17:00", "basilika-st-godehard"],
     ["ankommen-sonntag", "2027-05-09T10:00", "2027-05-09T10:30", "mariano-josephinum"],
-    ["gottesdienst", "2027-05-09T12:15", "2027-05-09T13:15", "dom"],
+    // Gottesdienst seit dem Programmheft vom 16.12.2026 in der Basilika St. Godehard.
+    ["gottesdienst", "2027-05-09T12:15", "2027-05-09T13:15", "basilika-st-godehard"],
   ])("%s läuft von %s bis %s", (id, beginn, ende, ortId) => {
     const punkt = punkte.find((p) => p.id === id);
 
@@ -284,8 +285,8 @@ describe("Programm und Exkursionen vom 14.12.2026", () => {
   const punkt = (id: string) => punkte.find((p) => p.id === id);
   const MJ = /^Treffpunkt: vor dem Eingang des Mariano-Josephinums\./;
 
-  it("führt am Sonntag zu Fuß zum Gottesdienst im Dom", () => {
-    const weg = punkte.find((p) => p.titel === "Zu Fuß zum Dom Mariä Himmelfahrt");
+  it("führt am Sonntag zu Fuß zum Gottesdienst", () => {
+    const weg = punkt("fussweg-dom-sonntag");
 
     expect(weg).toMatchObject({
       beginn: "2027-05-09T12:00",
@@ -391,11 +392,28 @@ describe("Programm nach den Notizen vom 16.12.2026", () => {
     expect(umziehen.beschreibung).toBeUndefined();
   });
 
-  /** Zusage steht noch aus - bis dahin erscheint der Name nicht (F14). */
-  it("nennt beim Gottesdienst George Augustine nicht", () => {
-    const namen = (punkt("gottesdienst")?.personen ?? []).map((p) => p.name);
+  /**
+   * George Augustine hat noch nicht zugesagt und erscheint nicht (F14). Die
+   * Mitwirkenden stehen so im korrigierten Programmheft vom 16.12.2026.
+   */
+  it("nennt beim Gottesdienst Marcus Scheiermann und Dirk Gogan", () => {
+    expect(punkt("gottesdienst")?.personen).toEqual([
+      { name: "Marcus Scheiermann", rolle: "Stadtdechant von Hildesheim" },
+      { name: "Dirk Gogan", rolle: "evangelisch" },
+    ]);
+  });
 
-    expect(namen).not.toContain("George Augustine");
-    expect(namen).toContain("Dirk Gogan");
+  /** Programmheft vom 16.12.2026: Auch der Gottesdienst ist in der Basilika St. Godehard. */
+  it("führt den Gottesdienst und den Weg dorthin zur Basilika St. Godehard", () => {
+    expect(punkt("gottesdienst")?.ortId).toBe("basilika-st-godehard");
+    expect(punkt("gottesdienst")?.beschreibung).toMatch(/in der Basilika St\. Godehard/);
+    expect(punkt("fussweg-dom-sonntag")?.titel).toBe("Zu Fuß zur Basilika St. Godehard");
+    expect(punkt("fussweg-dom-sonntag")?.beschreibung).toMatch(/zur Basilika St\. Godehard/);
+  });
+
+  it("erwähnt den Dom nur noch bei der Exkursion „Glaube, Werte, Europa“", () => {
+    const mitDom = punkte.filter((p) => p.ortId === "dom").map((p) => p.id);
+
+    expect(mitDom).toEqual(["exkursion-dom"]);
   });
 });

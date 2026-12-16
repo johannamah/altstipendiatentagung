@@ -301,11 +301,11 @@
   },
   {
     "id": "fussweg-dom-sonntag",
-    "titel": "Zu Fuß zum Dom Mariä Himmelfahrt",
+    "titel": "Zu Fuß zur Basilika St. Godehard",
     "beginn": "2027-05-09T12:00",
     "ende": "2027-05-09T12:15",
     "spur": "rahmen",
-    "beschreibung": "Zu Fuß geht es zum Dom Mariä Himmelfahrt, wo anschließend der ökumenische Gottesdienst stattfindet."
+    "beschreibung": "Zu Fuß geht es zur Basilika St. Godehard, wo anschließend der ökumenische Gottesdienst stattfindet."
   },
   {
     "id": "gottesdienst",
@@ -313,14 +313,18 @@
     "beginn": "2027-05-09T12:15",
     "ende": "2027-05-09T13:15",
     "spur": "rahmen",
-    "ortId": "dom",
+    "ortId": "basilika-st-godehard",
     "personen": [
+      {
+        "name": "Marcus Scheiermann",
+        "rolle": "Stadtdechant von Hildesheim"
+      },
       {
         "name": "Dirk Gogan",
         "rolle": "evangelisch"
       }
     ],
-    "beschreibung": "Als traditionellen Abschluss der Jahrestagung kommen alle zu einem ökumenischen Gottesdienst im Dom Mariä Himmelfahrt zusammen."
+    "beschreibung": "Als traditionellen Abschluss der Jahrestagung kommen alle zu einem ökumenischen Gottesdienst in der Basilika St. Godehard zusammen."
   },
   {
     "id": "verabschiedung",
