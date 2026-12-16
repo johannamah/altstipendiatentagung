@@ -109,9 +109,7 @@
     "reihenfolge": 5,
     "name": "Van der Valk Hotel Hildesheim",
     "ortId": "van-der-valk",
-    "kontingent": true,
-    "zeitraum": "06.05.2027 – 09.05.2027",
-    "stichwort": "Abrufkontingent, Stichwort: Konrad-Adenauer-Stiftung",
+    "kontingent": false,
     "zimmer": [
       {
         "typ": "Einzel- oder Doppelzimmer",

@@ -23,6 +23,8 @@ export interface Programmpunkt {
   ortId?: string;
   raum?: string;
   beschreibung?: string;
+  /** Bewusst ohne Text: Die Ansicht zeigt dann auch keinen "fehlt"-Hinweis. */
+  ohneBeschreibung?: boolean;
   spur: Spur;
   status: Bestaetigung;
   optional: boolean;

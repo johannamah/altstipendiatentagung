@@ -165,7 +165,8 @@ describe("Programmdaten", () => {
     ["mittagsimbiss-samstag", "2027-05-08T12:00", "2027-05-08T13:30", "mariano-josephinum"],
     ["panel-nie-wieder", "2027-05-08T13:30", "2027-05-08T15:00", "mariano-josephinum"],
     ["transfer-dom", "2027-05-08T15:00", "2027-05-08T15:30", undefined],
-    ["konzert", "2027-05-08T15:30", "2027-05-08T17:00", "dom"],
+    // Konzert seit 16.12.2026 in der Basilika St. Godehard (Notiz des Orga-Teams).
+    ["konzert", "2027-05-08T15:30", "2027-05-08T17:00", "basilika-st-godehard"],
     ["ankommen-sonntag", "2027-05-09T10:00", "2027-05-09T10:30", "mariano-josephinum"],
     ["gottesdienst", "2027-05-09T12:15", "2027-05-09T13:15", "dom"],
   ])("%s läuft von %s bis %s", (id, beginn, ende, ortId) => {
@@ -213,12 +214,16 @@ describe("Programmdaten", () => {
   });
 });
 
-/** Überarbeiteter Beschreibungstext vom 13.12.2026; der Hannover-Hinweis bleibt. */
+/**
+ * Überarbeiteter Beschreibungstext vom 13.12.2026; der Hannover-Hinweis bleibt.
+ * Seit 16.12.2026 ohne "mit CDU-Abgeordneten" / "mit den Abgeordneten": Der
+ * Text soll nicht versprechen, dass mehrere Abgeordnete vor Ort sind.
+ */
 describe("Exkursion in den Niedersächsischen Landtag", () => {
-  it("beschreibt Führung und Gespräch mit CDU-Abgeordneten im neuen Wortlaut", () => {
+  it("beschreibt Führung und Gespräch mit der CDU-Fraktion", () => {
     expect(exkursionen.get("exkursion-landtag")?.info?.split("\n\n")).toEqual([
-      "Wie entstehen politische Mehrheiten, wo verlaufen die Grenzen zwischen Kompromiss und Überzeugung und welchen Einfluss hat Europa auf die Landespolitik? Im Niedersächsischen Landtag blicken wir hinter die Kulissen parlamentarischer Entscheidungsprozesse und kommen mit CDU-Abgeordneten ins Gespräch.",
-      "Bei einer Führung durch das historische Leineschloss und den modernen Plenarsaal lernen wir die Arbeitsweise des Landesparlaments kennen. Anschließend diskutieren wir mit den Abgeordneten über aktuelle politische Herausforderungen, das Zusammenspiel von Landes-, Bundes- und Europapolitik sowie die Rolle der Opposition. Dabei stehen auch Fragen nach politischen Gestaltungsspielräumen, demokratischer Streitkultur und der Suche nach tragfähigen Kompromissen im Mittelpunkt.",
+      "Wie entstehen politische Mehrheiten, wo verlaufen die Grenzen zwischen Kompromiss und Überzeugung und welchen Einfluss hat Europa auf die Landespolitik? Im Niedersächsischen Landtag blicken wir hinter die Kulissen parlamentarischer Entscheidungsprozesse und kommen mit der CDU-Fraktion ins Gespräch.",
+      "Bei einer Führung durch das historische Leineschloss und den modernen Plenarsaal lernen wir die Arbeitsweise des Landesparlaments kennen. Anschließend diskutieren wir über aktuelle politische Herausforderungen, das Zusammenspiel von Landes-, Bundes- und Europapolitik sowie die Rolle der Opposition. Dabei stehen auch Fragen nach politischen Gestaltungsspielräumen, demokratischer Streitkultur und der Suche nach tragfähigen Kompromissen im Mittelpunkt.",
       "Wer möchte, kann den späteren Nachmittag und Abend nutzen, um Hannover zu entdecken.",
     ]);
   });
@@ -230,18 +235,6 @@ describe("Exkursion in den Niedersächsischen Landtag", () => {
  */
 describe("Treffpunkte laut Programmheft vom 28.11.2026", () => {
   const punkt = (id: string) => punkte.find((p) => p.id === id);
-
-  it.each(["exkursion-stadt", "exkursion-stadt-2"])(
-    "%s beginnt vor dem Eingang des Mariano-Josephinums",
-    (id) => {
-      expect(punkt(id)?.ortId).toBe("mariano-josephinum");
-      expect(exkursionen.get(id)?.info).not.toMatch(/Tourist/);
-    },
-  );
-
-  it("führt die Tourist-Information nicht mehr als Treffpunkt der Stadtführungen", () => {
-    expect(orte.filter((o) => o.hinweis?.includes("Stadtführung"))).toEqual([]);
-  });
 
   it.each(["exkursion-ndr", "exkursion-sprengel", "exkursion-landtag", "exkursion-continental"])(
     "%s fährt gemeinsam vom Mariano-Josephinum nach Hannover",
@@ -312,13 +305,13 @@ describe("Programm und Exkursionen vom 14.12.2026", () => {
   });
 
   it("nennt bei Stadtführung I die Dauer neben dem Treffpunkt", () => {
-    expect(punkt("exkursion-stadt")?.hinweis).toMatch(MJ);
+    expect(punkt("exkursion-stadt")?.hinweis).toMatch(/^Treffpunkt: /);
     expect(punkt("exkursion-stadt")?.hinweis).toMatch(/Dauer: 90 Minuten\./);
   });
 
   /** 120 Minuten wie im Programmheft vom 14.12.2026 (Rückfrage beim Orga-Team). */
   it("nennt bei Stadtführung II die Dauer neben dem Treffpunkt", () => {
-    expect(punkt("exkursion-stadt-2")?.hinweis).toMatch(MJ);
+    expect(punkt("exkursion-stadt-2")?.hinweis).toMatch(/^Treffpunkt: /);
     expect(punkt("exkursion-stadt-2")?.hinweis).toMatch(/Dauer: 120 Minuten\./);
   });
 
@@ -342,5 +335,71 @@ describe("Programm und Exkursionen vom 14.12.2026", () => {
       .map((e) => e.id);
 
     expect(doppelt).toEqual([]);
+  });
+});
+
+/** Handschriftliche Notizen des Orga-Teams vom 16.12.2026. */
+describe("Programm nach den Notizen vom 16.12.2026", () => {
+  const punkt = (id: string) => punkte.find((p) => p.id === id);
+  const ort = (id: string) => orte.find((o) => o.id === id);
+
+  it("nennt das Get Together sächlich", () => {
+    expect(punkt("get-together")?.beschreibung).toMatch(/^Das Get Together am Vorabend /);
+  });
+
+  it.each(["exkursion-stadt", "exkursion-stadt-2"])(
+    "%s beginnt an der Tourist-Information am Historischen Marktplatz",
+    (id) => {
+      expect(punkt(id)?.ortId).toBe("tourist-information");
+      expect(punkt(id)?.hinweis).toMatch(
+        /^Treffpunkt: an der Tourist-Information am Historischen Marktplatz\./,
+      );
+      expect(punkt(id)?.hinweis).not.toMatch(/Mariano-Josephinum/);
+    },
+  );
+
+  it("führt die Tourist-Information wieder als Ort mit Adresse", () => {
+    expect(ort("tourist-information")).toMatchObject({
+      name: "Tourist-Information am Marktplatz",
+      adresse: "Rathausstraße 20",
+      plz: "31134",
+    });
+  });
+
+  it("findet das Konzert in der Basilika St. Godehard statt, der Weg führt dorthin", () => {
+    expect(ort("basilika-st-godehard")).toMatchObject({
+      name: "Basilika St. Godehard",
+      adresse: "Godehardsplatz 3",
+      plz: "31134",
+    });
+    expect(punkt("konzert")?.beschreibung).toMatch(/Basilika St\. Godehard/);
+    expect(punkt("konzert")?.beschreibung).not.toMatch(/Dom/);
+    expect(punkt("transfer-dom")?.titel).toBe("Transfer zu Fuß zur Basilika St. Godehard");
+    expect(punkt("transfer-dom")?.beschreibung).not.toMatch(/Dom/);
+  });
+
+  it("nennt den Transfer zur Halle39 beim Festabend", () => {
+    expect(punkt("festabend")?.hinweis).toMatch(/^Transfer zur Halle39: /);
+    expect(punkt("festabend")?.hinweis).toMatch(/Abholort wird noch bekannt gegeben/);
+  });
+
+  it("lässt die Zeit zum Umziehen am Samstag ohne Text", () => {
+    const umziehen = punkt("zeit-zum-umziehen") as Eintrag & { ohneBeschreibung?: boolean };
+
+    expect(umziehen).toMatchObject({
+      titel: "Zeit zum Umziehen",
+      beginn: "2027-05-08T17:00",
+      ende: "2027-05-08T19:00",
+      ohneBeschreibung: true,
+    });
+    expect(umziehen.beschreibung).toBeUndefined();
+  });
+
+  /** Zusage steht noch aus - bis dahin erscheint der Name nicht (F14). */
+  it("nennt beim Gottesdienst George Augustine nicht", () => {
+    const namen = (punkt("gottesdienst")?.personen ?? []).map((p) => p.name);
+
+    expect(namen).not.toContain("George Augustine");
+    expect(namen).toContain("Dirk Gogan");
   });
 });

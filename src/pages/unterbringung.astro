@@ -115,8 +115,8 @@ const empfehlungen = alle.filter((eintrag) => !eintrag.data.kontingent);
     </section>
   ))}
 
-  {/* Seit dem Programmheft 2027 haben alle Hotels ein Kontingent. Kommen
-      Empfehlungen ohne Kontingent dazu, erscheint der Abschnitt wieder. */}
+  {/* Hotels ohne Abrufkontingent (seit 16.12.2026 das Van der Valk). Ohne
+      solche Empfehlungen entfällt der Abschnitt. */}
   {empfehlungen.length > 0 && (
     <>
       <h2>Weitere Übernachtungsempfehlungen</h2>

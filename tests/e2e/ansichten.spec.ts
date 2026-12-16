@@ -86,6 +86,16 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
       page.getByText("„Abrufkontingent, Stichwort: Konrad-Adenauer-Stiftung“").first(),
     ).toBeVisible();
     await expect(page.getByText("77,68 € / Nacht")).toBeVisible();
+    // Kein Abrufkontingent beim Van der Valk (Notiz vom 16.12.2026).
+    await expect(
+      page.getByRole("heading", { level: 2, name: "Weitere Übernachtungsempfehlungen" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("group", { name: "Zimmerkontingent Van der Valk Hotel Hildesheim" }),
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole("group", { name: "Zimmerkontingent Schlafladen Hildesheim" }),
+    ).toBeVisible();
     // Für Teilnehmende ohne Belang: keine reservierten Zimmerzahlen, kein Verfallsdatum.
     await expect(page.getByRole("columnheader", { name: "Reserviert" })).toHaveCount(0);
     await expect(page.getByText(/verfällt/)).toHaveCount(0);
@@ -94,16 +104,10 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     ).toHaveAttribute("href", "https://schlafladen.de/");
   });
 
-  test("Unterbringung zeigt zu jedem Hotel ein Bild", async ({ page }) => {
+  test("Unterbringung zeigt zu jedem Hotel mit Kontingent ein Bild", async ({ page }) => {
     await page.goto("/unterbringung");
 
-    for (const hotel of [
-      "B&B Hotel",
-      "HeyLou",
-      "Schlafladen",
-      "Bürgermeisterkapelle",
-      "Van der Valk",
-    ]) {
+    for (const hotel of ["B&B Hotel", "HeyLou", "Schlafladen", "Bürgermeisterkapelle"]) {
       await expect(page.getByRole("img", { name: new RegExp(hotel) })).toHaveCount(1);
     }
   });
@@ -170,15 +174,19 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     ).toBeVisible();
   });
 
-  /** Programmheft vom 28.11.2026: Stadtführungen und Hannover-Exkursionen starten am Tagungsort. */
-  test("Exkursionen nennen die Treffpunkte aus dem Programmheft", async ({ page }) => {
+  /**
+   * Hannover-Exkursionen starten am Tagungsort (Programmheft vom 28.11.2026),
+   * die Stadtführungen seit 16.12.2026 an der Tourist-Information.
+   */
+  test("Exkursionen nennen die Treffpunkte", async ({ page }) => {
     await page.goto("/exkursionen");
 
     const stadtfuehrung = page.getByRole("article").filter({ hasText: "Stadtführung I:" });
     await expect(
-      stadtfuehrung.getByText("Treffpunkt: vor dem Eingang des Mariano-Josephinums."),
+      stadtfuehrung.getByText(
+        /^Treffpunkt: an der Tourist-Information am Historischen Marktplatz\./,
+      ),
     ).toBeVisible();
-    await expect(page.getByText(/Tourist-Information/)).toHaveCount(0);
 
     const ndr = page.getByRole("article").filter({ hasText: "beim NDR" });
     await expect(

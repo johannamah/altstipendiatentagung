@@ -26,17 +26,28 @@ const unterkuenfte = lade("unterkuenfte.json") as Unterkunft[];
 const ortIds = new Set((lade("orte.json") as { id: string }[]).map((o) => o.id));
 
 describe("Unterkünfte", () => {
-  it("sind die fünf Hotels mit Abrufkontingent", () => {
-    expect(unterkuenfte.map((u) => u.name)).toEqual([
+  it("sind vier Hotels mit Abrufkontingent und das Van der Valk ohne", () => {
+    expect(unterkuenfte.filter((u) => u.kontingent).map((u) => u.name)).toEqual([
       "B&B Hotel Hildesheim",
       "HeyLou Hotel Hildesheim",
       "Schlafladen Hildesheim",
       "Hotel Bürgermeisterkapelle Hildesheim",
+    ]);
+    // Notiz des Orga-Teams vom 16.12.2026: "KEIN Abrufkontingent beim Van der Valk".
+    expect(unterkuenfte.filter((u) => !u.kontingent).map((u) => u.name)).toEqual([
       "Van der Valk Hotel Hildesheim",
     ]);
   });
 
-  it.each(unterkuenfte.map((u) => [u.name, u] as const))(
+  it("nennt beim Van der Valk weder Stichwort noch Kontingentzeitraum", () => {
+    const valk = unterkuenfte.find((u) => u.id === "van-der-valk") as Unterkunft & {
+      zeitraum?: string;
+    };
+
+    expect([valk.stichwort, valk.zeitraum]).toEqual([undefined, undefined]);
+  });
+
+  it.each(unterkuenfte.filter((u) => u.kontingent).map((u) => [u.name, u] as const))(
     "%s nennt das Stichwort und einen Buchungslink",
     (_name, unterkunft) => {
       expect(unterkunft.kontingent).toBe(true);

@@ -70,11 +70,11 @@ const exportierbar = istExportierbar(punkt);
   </summary>
 
   <div class="inhalt">
-    {punkt.beschreibung ? (
-      inAbsaetze(punkt.beschreibung).map((absatz) => <p class="beschreibung">{absatz}</p>)
-    ) : (
-      <p class="ohne-beschreibung">Zu diesem Punkt liegt noch keine Beschreibung vor.</p>
-    )}
+    {punkt.beschreibung
+      ? inAbsaetze(punkt.beschreibung).map((absatz) => <p class="beschreibung">{absatz}</p>)
+      : !punkt.ohneBeschreibung && (
+          <p class="ohne-beschreibung">Zu diesem Punkt liegt noch keine Beschreibung vor.</p>
+        )}
 
     {punkt.personen.length > 0 && (
       <ul class="mitwirkende" aria-label="Mitwirkende">

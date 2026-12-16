@@ -8,7 +8,7 @@
     "ortId": "deseo",
     "optional": true,
     "anmeldungNoetig": true,
-    "beschreibung": "Der Get Together am Vorabend ist der lockere Auftakt unserer Tagung: In ungezwungener Atmosphäre könnt Ihr bei einem Getränk bekannte Gesichter wiedertreffen und ins Gespräch kommen. Damit wir vorab für alle reservieren können, meldet Euch bitte über das Anmeldeformular dafür an."
+    "beschreibung": "Das Get Together am Vorabend ist der lockere Auftakt unserer Tagung: In ungezwungener Atmosphäre könnt Ihr bei einem Getränk bekannte Gesichter wiedertreffen und ins Gespräch kommen. Damit wir vorab für alle reservieren können, meldet Euch bitte über das Anmeldeformular dafür an."
   },
   {
     "id": "registrierung",
@@ -142,8 +142,8 @@
     "beginn": "2027-05-07T12:30",
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
-    "ortId": "mariano-josephinum",
-    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums. Dauer: 90 Minuten."
+    "ortId": "tourist-information",
+    "hinweis": "Treffpunkt: an der Tourist-Information am Historischen Marktplatz. Dauer: 90 Minuten."
   },
   {
     "id": "exkursion-stadt-2",
@@ -151,8 +151,8 @@
     "beginn": "2027-05-07T12:30",
     "ende": "2027-05-07T17:00",
     "spur": "exkursion",
-    "ortId": "mariano-josephinum",
-    "hinweis": "Treffpunkt: vor dem Eingang des Mariano-Josephinums. Dauer: 120 Minuten."
+    "ortId": "tourist-information",
+    "hinweis": "Treffpunkt: an der Tourist-Information am Historischen Marktplatz. Dauer: 120 Minuten."
   },
   {
     "id": "exkursion-ndr",
@@ -264,16 +264,16 @@
     "beginn": "2027-05-08T15:30",
     "ende": "2027-05-08T17:00",
     "spur": "rahmen",
-    "ortId": "dom",
-    "beschreibung": "Chor und Orchester gestalten ein Konzert im Dom Mariä Himmelfahrt, der zum UNESCO-Welterbe gehört."
+    "ortId": "basilika-st-godehard",
+    "beschreibung": "Chor und Orchester gestalten ein Konzert in der Basilika St. Godehard."
   },
   {
     "id": "zeit-zum-umziehen",
-    "titel": "Zeit zum Umziehen & Transfer zur Halle39",
+    "titel": "Zeit zum Umziehen",
     "beginn": "2027-05-08T17:00",
     "ende": "2027-05-08T19:00",
     "spur": "rahmen",
-    "beschreibung": "Zeit, sich für den Festabend umzuziehen und frisch zu machen. Anschließend folgt der Transfer zur Halle39. Abholort wird noch bekannt gegeben."
+    "ohneBeschreibung": true
   },
   {
     "id": "festabend",
@@ -282,7 +282,8 @@
     "ende": "2027-05-09T03:00",
     "spur": "rahmen",
     "ortId": "halle39",
-    "beschreibung": "Unser Festabend in der Halle39 ist der festliche Höhepunkt der Tagung. Hier kommen alle noch einmal einen Abend zusammen und lassen den Samstag in geselliger Runde ausklingen. Die Kleiderordnung ist festlich, es gibt aber kein spezielles Motto."
+    "beschreibung": "Unser Festabend in der Halle39 ist der festliche Höhepunkt der Tagung. Hier kommen alle noch einmal einen Abend zusammen und lassen den Samstag in geselliger Runde ausklingen. Die Kleiderordnung ist festlich, es gibt aber kein spezielles Motto.",
+    "hinweis": "Transfer zur Halle39: Der Abholort wird noch bekannt gegeben."
   },
   {
     "id": "panel-was-haelt-uns-zusammen",
@@ -314,10 +315,6 @@
     "spur": "rahmen",
     "ortId": "dom",
     "personen": [
-      {
-        "name": "George Augustine",
-        "rolle": "katholisch"
-      },
       {
         "name": "Dirk Gogan",
         "rolle": "evangelisch"
@@ -359,11 +356,11 @@
   },
   {
     "id": "transfer-dom",
-    "titel": "Transfer zu Fuß zum Dom Mariä Himmelfahrt",
+    "titel": "Transfer zu Fuß zur Basilika St. Godehard",
     "beginn": "2027-05-08T15:00",
     "ende": "2027-05-08T15:30",
     "spur": "rahmen",
-    "beschreibung": "Zu Fuß geht es zum Dom Mariä Himmelfahrt, wo anschließend das Konzert stattfindet."
+    "beschreibung": "Zu Fuß geht es zur Basilika St. Godehard, wo anschließend das Konzert stattfindet."
   },
   {
     "id": "ankommen-sonntag",

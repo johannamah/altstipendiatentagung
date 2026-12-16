@@ -85,6 +85,11 @@ const programm = defineCollection({
       /** Raum innerhalb des Ortes, z. B. "Raum 2". */
       raum: z.string().optional(),
       beschreibung: z.string().optional(),
+      /**
+       * Punkt braucht bewusst keinen Text (z. B. "Zeit zum Umziehen"). Ohne das
+       * Kennzeichen benennt die Ansicht eine fehlende Beschreibung.
+       */
+      ohneBeschreibung: z.boolean().default(false),
       spur: spur.default("haupt"),
       status: bestaetigung.default("bestaetigt"),
       /** Teilnahme freigestellt (Spaziergang, Weinfest). */
@@ -105,6 +110,9 @@ const programm = defineCollection({
       personen: z
         .array(z.object({ name: z.string().min(1), rolle: z.string().optional() }))
         .default([]),
+    })
+    .refine((p) => !(p.ohneBeschreibung && p.beschreibung !== undefined), {
+      message: "Ein Punkt ohne Beschreibung hat keine Beschreibung",
     })
     .refine((p) => p.beginn !== undefined || p.zeitHinweis !== undefined, {
       message: "Ein Punkt braucht entweder einen Beginn oder einen Zeithinweis",
