@@ -42,9 +42,9 @@ test("zeigt die aktualisierten Zeiten und Orte aus dem Programmheft", async ({ p
   // Der Abschluss am Sonntag beginnt jetzt um 10:30.
   await expect(page.getByText("10:30–12:00 Uhr")).toBeVisible();
   await expect(page.getByText("09:15–12:00 Uhr")).toBeVisible();
-  // Das Konzert ist in den Dom umgezogen.
+  // Das Konzert findet seit 16.12.2026 in der Basilika St. Godehard statt.
   await expect(
-    page.locator('.punkt[data-id="konzert"]').getByText("Dom Mariä Himmelfahrt").first(),
+    page.locator('.punkt[data-id="konzert"]').getByText("Basilika St. Godehard").first(),
   ).toBeVisible();
   await expect(page.getByText("Mariano-Josephinum").first()).toBeVisible();
   await expect(page.getByText("deseo Cafe . Restaurant . Bar").first()).toBeVisible();

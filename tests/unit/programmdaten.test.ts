@@ -165,9 +165,11 @@ describe("Programmdaten", () => {
     ["mittagsimbiss-samstag", "2027-05-08T12:00", "2027-05-08T13:30", "mariano-josephinum"],
     ["panel-nie-wieder", "2027-05-08T13:30", "2027-05-08T15:00", "mariano-josephinum"],
     ["transfer-dom", "2027-05-08T15:00", "2027-05-08T15:30", undefined],
-    ["konzert", "2027-05-08T15:30", "2027-05-08T17:00", "dom"],
+    // Konzert seit 16.12.2026 in der Basilika St. Godehard (Notiz des Orga-Teams).
+    ["konzert", "2027-05-08T15:30", "2027-05-08T17:00", "basilika-st-godehard"],
     ["ankommen-sonntag", "2027-05-09T10:00", "2027-05-09T10:30", "mariano-josephinum"],
-    ["gottesdienst", "2027-05-09T12:15", "2027-05-09T13:15", "dom"],
+    // Gottesdienst seit dem Programmheft vom 16.12.2026 in der Basilika St. Godehard.
+    ["gottesdienst", "2027-05-09T12:15", "2027-05-09T13:15", "basilika-st-godehard"],
   ])("%s läuft von %s bis %s", (id, beginn, ende, ortId) => {
     const punkt = punkte.find((p) => p.id === id);
 
@@ -231,18 +233,6 @@ describe("Exkursion in den Niedersächsischen Landtag", () => {
 describe("Treffpunkte laut Programmheft vom 28.11.2026", () => {
   const punkt = (id: string) => punkte.find((p) => p.id === id);
 
-  it.each(["exkursion-stadt", "exkursion-stadt-2"])(
-    "%s beginnt vor dem Eingang des Mariano-Josephinums",
-    (id) => {
-      expect(punkt(id)?.ortId).toBe("mariano-josephinum");
-      expect(exkursionen.get(id)?.info).not.toMatch(/Tourist/);
-    },
-  );
-
-  it("führt die Tourist-Information nicht mehr als Treffpunkt der Stadtführungen", () => {
-    expect(orte.filter((o) => o.hinweis?.includes("Stadtführung"))).toEqual([]);
-  });
-
   it.each(["exkursion-ndr", "exkursion-sprengel", "exkursion-landtag", "exkursion-continental"])(
     "%s fährt gemeinsam vom Mariano-Josephinum nach Hannover",
     (id) => {
@@ -295,8 +285,8 @@ describe("Programm und Exkursionen vom 14.12.2026", () => {
   const punkt = (id: string) => punkte.find((p) => p.id === id);
   const MJ = /^Treffpunkt: vor dem Eingang des Mariano-Josephinums\./;
 
-  it("führt am Sonntag zu Fuß zum Gottesdienst im Dom", () => {
-    const weg = punkte.find((p) => p.titel === "Zu Fuß zum Dom Mariä Himmelfahrt");
+  it("führt am Sonntag zu Fuß zum Gottesdienst", () => {
+    const weg = punkt("fussweg-dom-sonntag");
 
     expect(weg).toMatchObject({
       beginn: "2027-05-09T12:00",
@@ -312,13 +302,13 @@ describe("Programm und Exkursionen vom 14.12.2026", () => {
   });
 
   it("nennt bei Stadtführung I die Dauer neben dem Treffpunkt", () => {
-    expect(punkt("exkursion-stadt")?.hinweis).toMatch(MJ);
+    expect(punkt("exkursion-stadt")?.hinweis).toMatch(/^Treffpunkt: /);
     expect(punkt("exkursion-stadt")?.hinweis).toMatch(/Dauer: 90 Minuten\./);
   });
 
   /** 120 Minuten wie im Programmheft vom 14.12.2026 (Rückfrage beim Orga-Team). */
   it("nennt bei Stadtführung II die Dauer neben dem Treffpunkt", () => {
-    expect(punkt("exkursion-stadt-2")?.hinweis).toMatch(MJ);
+    expect(punkt("exkursion-stadt-2")?.hinweis).toMatch(/^Treffpunkt: /);
     expect(punkt("exkursion-stadt-2")?.hinweis).toMatch(/Dauer: 120 Minuten\./);
   });
 
@@ -342,5 +332,88 @@ describe("Programm und Exkursionen vom 14.12.2026", () => {
       .map((e) => e.id);
 
     expect(doppelt).toEqual([]);
+  });
+});
+
+/** Handschriftliche Notizen des Orga-Teams vom 16.12.2026. */
+describe("Programm nach den Notizen vom 16.12.2026", () => {
+  const punkt = (id: string) => punkte.find((p) => p.id === id);
+  const ort = (id: string) => orte.find((o) => o.id === id);
+
+  it("nennt das Get Together sächlich", () => {
+    expect(punkt("get-together")?.beschreibung).toMatch(/^Das Get Together am Vorabend /);
+  });
+
+  it.each(["exkursion-stadt", "exkursion-stadt-2"])(
+    "%s beginnt an der Tourist-Information am Historischen Marktplatz",
+    (id) => {
+      expect(punkt(id)?.ortId).toBe("tourist-information");
+      expect(punkt(id)?.hinweis).toMatch(
+        /^Treffpunkt: an der Tourist-Information am Historischen Marktplatz\./,
+      );
+      expect(punkt(id)?.hinweis).not.toMatch(/Mariano-Josephinum/);
+    },
+  );
+
+  it("führt die Tourist-Information wieder als Ort mit Adresse", () => {
+    expect(ort("tourist-information")).toMatchObject({
+      name: "Tourist-Information am Marktplatz",
+      adresse: "Rathausstraße 20",
+      plz: "31134",
+    });
+  });
+
+  it("findet das Konzert in der Basilika St. Godehard statt, der Weg führt dorthin", () => {
+    expect(ort("basilika-st-godehard")).toMatchObject({
+      name: "Basilika St. Godehard",
+      adresse: "Godehardsplatz 3",
+      plz: "31134",
+    });
+    expect(punkt("konzert")?.beschreibung).toMatch(/Basilika St\. Godehard/);
+    expect(punkt("konzert")?.beschreibung).not.toMatch(/Dom/);
+    expect(punkt("transfer-dom")?.titel).toBe("Transfer zu Fuß zur Basilika St. Godehard");
+    expect(punkt("transfer-dom")?.beschreibung).not.toMatch(/Dom/);
+  });
+
+  it("nennt den Transfer zur Halle39 beim Festabend", () => {
+    expect(punkt("festabend")?.hinweis).toMatch(/^Transfer zur Halle39: /);
+    expect(punkt("festabend")?.hinweis).toMatch(/Abholort wird noch bekannt gegeben/);
+  });
+
+  it("lässt die Zeit zum Umziehen am Samstag ohne Text", () => {
+    const umziehen = punkt("zeit-zum-umziehen") as Eintrag & { ohneBeschreibung?: boolean };
+
+    expect(umziehen).toMatchObject({
+      titel: "Zeit zum Umziehen",
+      beginn: "2027-05-08T17:00",
+      ende: "2027-05-08T19:00",
+      ohneBeschreibung: true,
+    });
+    expect(umziehen.beschreibung).toBeUndefined();
+  });
+
+  /**
+   * George Augustine hat noch nicht zugesagt und erscheint nicht (F14). Die
+   * Mitwirkenden stehen so im korrigierten Programmheft vom 16.12.2026.
+   */
+  it("nennt beim Gottesdienst Marcus Scheiermann und Dirk Gogan", () => {
+    expect(punkt("gottesdienst")?.personen).toEqual([
+      { name: "Marcus Scheiermann", rolle: "Stadtdechant von Hildesheim" },
+      { name: "Dirk Gogan", rolle: "evangelisch" },
+    ]);
+  });
+
+  /** Programmheft vom 16.12.2026: Auch der Gottesdienst ist in der Basilika St. Godehard. */
+  it("führt den Gottesdienst und den Weg dorthin zur Basilika St. Godehard", () => {
+    expect(punkt("gottesdienst")?.ortId).toBe("basilika-st-godehard");
+    expect(punkt("gottesdienst")?.beschreibung).toMatch(/in der Basilika St\. Godehard/);
+    expect(punkt("fussweg-dom-sonntag")?.titel).toBe("Zu Fuß zur Basilika St. Godehard");
+    expect(punkt("fussweg-dom-sonntag")?.beschreibung).toMatch(/zur Basilika St\. Godehard/);
+  });
+
+  it("erwähnt den Dom nur noch bei der Exkursion „Glaube, Werte, Europa“", () => {
+    const mitDom = punkte.filter((p) => p.ortId === "dom").map((p) => p.id);
+
+    expect(mitDom).toEqual(["exkursion-dom"]);
   });
 });

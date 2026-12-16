@@ -35,6 +35,13 @@ describe("Programmpunkt", () => {
     );
   });
 
+  /** Wunsch vom 16.12.2026: Die Zeit zum Umziehen braucht keinen Text. */
+  it("zeigt bei einem Punkt, der bewusst ohne Text ist, keinen Hinweis", async () => {
+    const html = await darstellung(testpunkt({ ohneBeschreibung: true }));
+
+    expect(html).not.toContain("noch keine Beschreibung");
+  });
+
   it("zeigt eine vorhandene Beschreibung statt des Hinweises", async () => {
     const html = await darstellung(testpunkt({ beschreibung: "Kurze Pause bei Kaffee." }));
 
