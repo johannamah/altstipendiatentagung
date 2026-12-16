@@ -128,6 +128,16 @@ const empfehlungen = alle.filter((eintrag) => !eintrag.data.kontingent);
       <ul class="empfehlungen">
         {empfehlungen.map(({ data: haus }) => (
           <li class="karte">
+            {haus.bild && (
+              /* Auch ohne Kontingent bleibt das Foto (Wunsch vom 16.12.2026). */
+              <Image
+                class="hausbild"
+                src={haus.bild}
+                alt={haus.bildbeschreibung ?? ""}
+                widths={[400, 800]}
+                sizes="(min-width: 48rem) 22rem, calc(100vw - 4rem)"
+              />
+            )}
             <h3>{haus.name}</h3>
             {haus.ortId && orte.get(haus.ortId) && <Ortsangabe ort={orte.get(haus.ortId)!} />}
             {haus.telefon && (

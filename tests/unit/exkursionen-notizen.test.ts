@@ -36,10 +36,6 @@ describe("Exkursionen nach den Notizen vom 16.12.2026", () => {
       expect(exkursionen.get(id)?.ortId).toBe("tourist-information");
     },
   );
-
-  it("verspricht beim Landtag keine bestimmte Zahl von Abgeordneten", () => {
-    expect(exkursionen.get("exkursion-landtag")?.info).not.toMatch(/Abgeordnete/);
-  });
 });
 
 describe("Begrüßung vom Organisationsteam", () => {

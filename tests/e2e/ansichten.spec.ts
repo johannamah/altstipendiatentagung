@@ -104,10 +104,17 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     ).toHaveAttribute("href", "https://schlafladen.de/");
   });
 
-  test("Unterbringung zeigt zu jedem Hotel mit Kontingent ein Bild", async ({ page }) => {
+  /** Auch das Van der Valk ohne Kontingent behält sein Foto (Wunsch vom 16.12.2026). */
+  test("Unterbringung zeigt zu jedem Hotel ein Bild", async ({ page }) => {
     await page.goto("/unterbringung");
 
-    for (const hotel of ["B&B Hotel", "HeyLou", "Schlafladen", "Bürgermeisterkapelle"]) {
+    for (const hotel of [
+      "B&B Hotel",
+      "HeyLou",
+      "Schlafladen",
+      "Bürgermeisterkapelle",
+      "Van der Valk",
+    ]) {
       await expect(page.getByRole("img", { name: new RegExp(hotel) })).toHaveCount(1);
     }
   });
