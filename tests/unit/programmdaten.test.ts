@@ -417,3 +417,30 @@ describe("Programm nach den Notizen vom 16.12.2026", () => {
     expect(mitDom).toEqual(["exkursion-dom"]);
   });
 });
+
+/** Wünsche des Orga-Teams und Programmheft vom 17.12.2026. */
+describe("Programm und Tagungsort vom 17.12.2026", () => {
+  it("nennt bei der Begrüßung Dr. Matthias Wilkes und Dr. Annette Dorn-Baltes", () => {
+    const begruessung = punkte.find((p) => p.id === "begruessung");
+
+    expect(begruessung?.personen).toEqual([
+      {
+        name: "Dr. Matthias Wilkes",
+        rolle: "Vorsitzender der Altstipendiaten der Konrad-Adenauer-Stiftung e. V.",
+      },
+      { name: "Dr. Annette Dorn-Baltes", rolle: "Vorstand Tagungen und Überregionales" },
+    ]);
+    expect(begruessung?.beschreibung).toMatch(
+      /^Dr\. Matthias Wilkes und Dr\. Annette Dorn-Baltes eröffnen /,
+    );
+  });
+
+  /** Es gilt allein die Anschrift Domhof 7, ohne Brühl 1–3 und Kreuzstraße 22. */
+  it("gibt für den Hauptveranstaltungsort nur die Anschrift Domhof 7 an", () => {
+    const ort = orte.find((o) => o.id === "mariano-josephinum");
+
+    expect([ort?.adresse, ort?.plz]).toEqual(["Domhof 7", "31134"]);
+    expect(ort?.hinweis).toBe("Hauptveranstaltungsort der Jahrestagung.");
+    expect(JSON.stringify(orte)).not.toMatch(/Brühl 1|Kreuzstraße 22/);
+  });
+});
