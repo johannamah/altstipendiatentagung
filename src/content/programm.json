@@ -28,9 +28,13 @@
       {
         "name": "Dr. Matthias Wilkes",
         "rolle": "Vorsitzender der Altstipendiaten der Konrad-Adenauer-Stiftung e. V."
+      },
+      {
+        "name": "Dr. Annette Dorn-Baltes",
+        "rolle": "Vorstand Tagungen und Überregionales"
       }
     ],
-    "beschreibung": "Dr. Matthias Wilkes eröffnet die Jahrestagung und heißt alle Teilnehmenden in Hildesheim willkommen."
+    "beschreibung": "Dr. Matthias Wilkes und Dr. Annette Dorn-Baltes eröffnen die Jahrestagung und heißen alle Teilnehmenden in Hildesheim willkommen."
   },
   {
     "id": "einfuehrung",
