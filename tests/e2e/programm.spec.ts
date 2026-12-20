@@ -144,13 +144,31 @@ test("die Titel bleiben Ueberschriften, auch zugeklappt", async ({ page }) => {
  * der es ausspricht.
  */
 test("gleichzeitige Punkte sind eingerueckt und als Auswahl benannt", async ({ page }) => {
-  await expect(page.getByText(/Diese Punkte laufen parallel/).first()).toBeVisible();
+  await expect(
+    page.locator("#tag-2027-05-07").getByText(/Diese Punkte laufen parallel/),
+  ).toBeVisible();
 
   const eingerueckt = page.locator("#tag-2027-05-07 .eintrag[data-gruppe]");
   await expect(eingerueckt).toHaveCount(11);
 
   const innen = await eingerueckt.first().evaluate((el) => getComputedStyle(el).borderLeftWidth);
   expect(parseFloat(innen)).toBeGreaterThan(0);
+});
+
+/**
+ * Mitgliederversammlung und Partnerprogramm sind keine Auswahl für alle: Das
+ * Partnerprogramm ist für Begleitpersonen und Nicht-Mitglieder (20.12.2026).
+ */
+test("die Gruppe am Donnerstag erklärt, für wen das Partnerprogramm ist", async ({ page }) => {
+  const donnerstag = page.locator("#tag-2027-05-06");
+
+  await expect(
+    donnerstag.getByText(
+      /Parallel zur Mitgliederversammlung des ASeV findet ein Partnerprogramm statt\./,
+    ),
+  ).toBeVisible();
+  await expect(donnerstag.getByText(/nur Begleitpersonen bzw\. Nicht-Mitglieder/)).toBeVisible();
+  await expect(donnerstag.getByText(/Diese Punkte laufen parallel/)).toHaveCount(0);
 });
 
 /** Mitgliederversammlung und Partnerprogramm: aufgeklappt, aber einklappbar. */

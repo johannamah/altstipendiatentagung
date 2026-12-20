@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   formatiereDatum,
   formatiereZeitraum,
+  gruppenHinweis,
   nachTagenGruppieren,
   tagesSchluessel,
   type Programmpunkt,
@@ -133,6 +134,26 @@ describe("formatiereZeitraum", () => {
   it("liefert den Hinweis auch ohne jede Zeitangabe", () => {
     expect(formatiereZeitraum(punkt({ id: "a", zeitHinweis: "Zeit noch offen" }))).toBe(
       "Zeit noch offen",
+    );
+  });
+});
+
+/** Satz im Kopf einer Gruppe gleichzeitiger Punkte, Wunsch des Orga-Teams vom 20.12.2026. */
+describe("gruppenHinweis", () => {
+  it("erklärt neben der Mitgliederversammlung, für wen das Partnerprogramm ist", () => {
+    const gruppe = [punkt({ id: "mitgliederversammlung" }), punkt({ id: "partnerprogramm" })];
+
+    expect(gruppenHinweis(gruppe)).toBe(
+      "Parallel zur Mitgliederversammlung des ASeV findet ein Partnerprogramm statt. " +
+        "An diesem Programm können nur Begleitpersonen bzw. Nicht-Mitglieder teilnehmen.",
+    );
+  });
+
+  it("bleibt bei anderen gleichzeitigen Punkten eine Auswahl", () => {
+    const gruppe = [punkt({ id: "exkursion-a" }), punkt({ id: "exkursion-b" })];
+
+    expect(gruppenHinweis(gruppe)).toBe(
+      "Diese Punkte laufen parallel – Ihr entscheidet Euch für einen.",
     );
   });
 });

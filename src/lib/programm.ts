@@ -172,6 +172,21 @@ export const SPUR_EINLEITUNG: Partial<Record<Spur, string>> = {
  */
 export const SPUR_ZUGEKLAPPT: ReadonlySet<Spur> = new Set<Spur>(["exkursion", "studium-generale"]);
 
+/**
+ * Satz im Kopf einer Gruppe gleichzeitiger Punkte. Meist steht man vor einer
+ * Wahl. Neben der Mitgliederversammlung nicht: Das Partnerprogramm ist nur für
+ * Begleitpersonen und Nicht-Mitglieder (Wortlaut des Orga-Teams, 20.12.2026).
+ */
+export function gruppenHinweis(punkte: readonly Pick<Programmpunkt, "id">[]): string {
+  if (punkte.some((punkt) => punkt.id === "mitgliederversammlung")) {
+    return (
+      "Parallel zur Mitgliederversammlung des ASeV findet ein Partnerprogramm statt. " +
+      "An diesem Programm können nur Begleitpersonen bzw. Nicht-Mitglieder teilnehmen."
+    );
+  }
+  return "Diese Punkte laufen parallel – Ihr entscheidet Euch für einen.";
+}
+
 /** Ueberschrift fuer eine Gruppe gleichzeitiger Punkte derselben Spur. */
 export const SPUR_TEXT: Record<Spur, string | null> = {
   haupt: null,

@@ -8,6 +8,7 @@ import ProgrammheftLink from "../components/ProgrammheftLink.astro";
 import {
   formatiereDatum,
   formatiereTagKurz,
+  gruppenHinweis,
   nachTagenGruppieren,
   SPUR_EINLEITUNG,
   SPUR_TEXT,
@@ -147,7 +148,7 @@ const tageAufbereitet = tage.map((tag) => ({
                         <br />
                       </>
                     )}
-                    Diese Punkte laufen parallel – Ihr entscheidet Euch für einen.
+                    {gruppenHinweis(gruppe.punkte)}
                     {gruppe.spur === "exkursion" && (
                       <>
                         <br />
