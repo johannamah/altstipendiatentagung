@@ -78,7 +78,8 @@
     "gruppe": "geschaeftsstelle",
     "bereich": "Leiter der Geschäftsstelle",
     "telefon": "030 23000-322",
-    "email": "s.gergej@altstipendiaten.de"
+    "email": "s.gergej@altstipendiaten.de",
+    "bild": "../assets/kontakte/sergej-gergej.jpg"
   },
   {
     "id": "annette-dorn-baltes",

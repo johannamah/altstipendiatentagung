@@ -49,13 +49,21 @@ describe("Dr. Annette Dorn-Baltes", () => {
   });
 });
 
-/** Seit dem Porträt von Ferdinand Meißner (13.12.2026) zeigt niemand im Orga-Team mehr Initialen. */
-describe("Orga-Team", () => {
-  it("hat für jede Person ein Porträt", () => {
-    const ohneBild = kontakte
-      .filter((k) => (k.gruppe ?? "orga") === "orga" && !k.bild)
-      .map((k) => k.name);
+/**
+ * Seit dem Porträt von Ferdinand Meißner (13.12.2026) zeigt niemand im
+ * Orga-Team mehr Initialen, seit dem von Sergej Gergej (22.12.2026) auch
+ * niemand in Geschäftsstelle und Vorstand.
+ */
+describe("Kontakte", () => {
+  it("haben für jede Person ein Porträt", () => {
+    const ohneBild = kontakte.filter((k) => !k.bild).map((k) => k.name);
 
     expect(ohneBild).toEqual([]);
+  });
+
+  it("zeigen Sergej Gergej mit seinem Porträt", () => {
+    expect(kontakte.find((k) => k.id === "sergej-gergej")?.bild).toBe(
+      "../assets/kontakte/sergej-gergej.jpg",
+    );
   });
 });

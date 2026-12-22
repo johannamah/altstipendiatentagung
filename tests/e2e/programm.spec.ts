@@ -46,6 +46,10 @@ test("zeigt die aktualisierten Zeiten und Orte aus dem Programmheft", async ({ p
   await expect(
     page.locator('.punkt[data-id="konzert"]').getByText("Basilika St. Godehard").first(),
   ).toBeVisible();
+  // Der Gottesdienst am Sonntag ist seit 22.12.2026 wieder im Dom.
+  const gottesdienst = page.locator('.punkt[data-id="gottesdienst"]');
+  await expect(gottesdienst.getByText("Dom Mariä Himmelfahrt").first()).toBeVisible();
+  await expect(gottesdienst.getByText(/Godehard/)).toHaveCount(0);
   await expect(page.getByText("Mariano-Josephinum").first()).toBeVisible();
   await expect(page.getByText("deseo Cafe . Restaurant . Bar").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: /Verabschiedung und Rückreise/ })).toBeVisible();
