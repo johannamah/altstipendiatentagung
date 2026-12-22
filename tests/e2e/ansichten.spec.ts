@@ -72,7 +72,9 @@ test.describe("Zurück zur Übersicht", () => {
 });
 
 test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
-  test("Unterbringung zeigt Kontingente, Stichwort, Preise und Buchungslinks", async ({ page }) => {
+  test("Unterbringung zeigt Kontingente, Stichwort, Preise und Kontaktdaten zur Buchung", async ({
+    page,
+  }) => {
     await page.goto("/unterbringung");
 
     await expect(page.getByRole("heading", { level: 3 })).toHaveText([
@@ -99,8 +101,11 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     // Für Teilnehmende ohne Belang: keine reservierten Zimmerzahlen, kein Verfallsdatum.
     await expect(page.getByRole("columnheader", { name: "Reserviert" })).toHaveCount(0);
     await expect(page.getByText(/verfällt/)).toHaveCount(0);
+    // Gebucht wird per E-Mail oder Telefon, nicht über die Website (22.12.2026).
+    await expect(page.getByRole("link", { name: /^Buchen/ })).toHaveCount(0);
+    await expect(page.getByText(/^Buchung per E-Mail oder telefonisch/)).toHaveCount(4);
     await expect(
-      page.getByRole("link", { name: /Buchen\s*:\s*Schlafladen Hildesheim/ }),
+      page.getByRole("link", { name: "Website des Hotels: Schlafladen Hildesheim" }),
     ).toHaveAttribute("href", "https://schlafladen.de/");
   });
 
