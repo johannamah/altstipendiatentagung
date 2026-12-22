@@ -331,6 +331,7 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
       "Brit Fillies",
       "Sven Lüdiger",
       "Ferdinand Meißner",
+      "Sergej Gergej",
     ]) {
       await expect(page.getByRole("img", { name: `Porträt von ${name}` })).toBeVisible();
     }

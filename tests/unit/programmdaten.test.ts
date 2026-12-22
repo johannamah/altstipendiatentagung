@@ -168,8 +168,8 @@ describe("Programmdaten", () => {
     // Konzert seit 16.12.2026 in der Basilika St. Godehard (Notiz des Orga-Teams).
     ["konzert", "2027-05-08T15:30", "2027-05-08T17:00", "basilika-st-godehard"],
     ["ankommen-sonntag", "2027-05-09T10:00", "2027-05-09T10:30", "mariano-josephinum"],
-    // Gottesdienst seit dem Programmheft vom 16.12.2026 in der Basilika St. Godehard.
-    ["gottesdienst", "2027-05-09T12:15", "2027-05-09T13:15", "basilika-st-godehard"],
+    // Gottesdienst seit dem Programmheft vom 22.12.2026 wieder im Dom Mariä Himmelfahrt.
+    ["gottesdienst", "2027-05-09T12:15", "2027-05-09T13:15", "dom"],
   ])("%s läuft von %s bis %s", (id, beginn, ende, ortId) => {
     const punkt = punkte.find((p) => p.id === id);
 
@@ -403,18 +403,28 @@ describe("Programm nach den Notizen vom 16.12.2026", () => {
     ]);
   });
 
-  /** Programmheft vom 16.12.2026: Auch der Gottesdienst ist in der Basilika St. Godehard. */
-  it("führt den Gottesdienst und den Weg dorthin zur Basilika St. Godehard", () => {
-    expect(punkt("gottesdienst")?.ortId).toBe("basilika-st-godehard");
-    expect(punkt("gottesdienst")?.beschreibung).toMatch(/in der Basilika St\. Godehard/);
-    expect(punkt("fussweg-dom-sonntag")?.titel).toBe("Zu Fuß zur Basilika St. Godehard");
-    expect(punkt("fussweg-dom-sonntag")?.beschreibung).toMatch(/zur Basilika St\. Godehard/);
+  /**
+   * Programmheft vom 22.12.2026: Der Gottesdienst am Sonntag ist wieder im Dom
+   * Mariä Himmelfahrt. Das Konzert am Samstag bleibt in der Basilika St. Godehard.
+   */
+  it("führt den Gottesdienst und den Weg dorthin zum Dom Mariä Himmelfahrt", () => {
+    expect(punkt("gottesdienst")?.ortId).toBe("dom");
+    expect(punkt("gottesdienst")?.beschreibung).toMatch(/im Dom Mariä Himmelfahrt/);
+    expect(punkt("fussweg-dom-sonntag")?.titel).toBe("Zu Fuß zum Dom Mariä Himmelfahrt");
+    expect(punkt("fussweg-dom-sonntag")?.beschreibung).toMatch(/zum Dom Mariä Himmelfahrt/);
   });
 
-  it("erwähnt den Dom nur noch bei der Exkursion „Glaube, Werte, Europa“", () => {
-    const mitDom = punkte.filter((p) => p.ortId === "dom").map((p) => p.id);
+  it("nutzt St. Godehard nur noch am Samstag, den Dom bei Exkursion und Gottesdienst", () => {
+    const an = (ortId: string) =>
+      punkte
+        .filter((p) => p.ortId === ortId)
+        .map((p) => p.id)
+        .sort();
 
-    expect(mitDom).toEqual(["exkursion-dom"]);
+    expect(an("basilika-st-godehard")).toEqual(["konzert"]);
+    expect(an("dom")).toEqual(["exkursion-dom", "gottesdienst"]);
+    expect(JSON.stringify(punkt("fussweg-dom-sonntag"))).not.toMatch(/Godehard/);
+    expect(JSON.stringify(punkt("gottesdienst"))).not.toMatch(/Godehard/);
   });
 });
 

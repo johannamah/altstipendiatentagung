@@ -305,11 +305,11 @@
   },
   {
     "id": "fussweg-dom-sonntag",
-    "titel": "Zu Fuß zur Basilika St. Godehard",
+    "titel": "Zu Fuß zum Dom Mariä Himmelfahrt",
     "beginn": "2027-05-09T12:00",
     "ende": "2027-05-09T12:15",
     "spur": "rahmen",
-    "beschreibung": "Zu Fuß geht es zur Basilika St. Godehard, wo anschließend der ökumenische Gottesdienst stattfindet."
+    "beschreibung": "Zu Fuß geht es zum Dom Mariä Himmelfahrt, wo anschließend der ökumenische Gottesdienst stattfindet."
   },
   {
     "id": "gottesdienst",
@@ -317,7 +317,7 @@
     "beginn": "2027-05-09T12:15",
     "ende": "2027-05-09T13:15",
     "spur": "rahmen",
-    "ortId": "basilika-st-godehard",
+    "ortId": "dom",
     "personen": [
       {
         "name": "Marcus Scheiermann",
@@ -328,7 +328,7 @@
         "rolle": "evangelisch"
       }
     ],
-    "beschreibung": "Als traditionellen Abschluss der Jahrestagung kommen alle zu einem ökumenischen Gottesdienst in der Basilika St. Godehard zusammen."
+    "beschreibung": "Als traditionellen Abschluss der Jahrestagung kommen alle zu einem ökumenischen Gottesdienst im Dom Mariä Himmelfahrt zusammen."
   },
   {
     "id": "verabschiedung",
