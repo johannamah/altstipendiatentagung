@@ -104,8 +104,10 @@ test.describe("Inhalte aus dem ursprünglichen Entwurf", () => {
     // Gebucht wird per E-Mail oder Telefon, nicht über die Website (22.12.2026).
     await expect(page.getByRole("link", { name: /^Buchen/ })).toHaveCount(0);
     await expect(page.getByText(/^Buchung per E-Mail oder telefonisch/)).toHaveCount(4);
+    // \s*: Chromium setzt vor die absolut positionierte .nur-vorlesen-Spanne
+    // ein Leerzeichen in den Linknamen.
     await expect(
-      page.getByRole("link", { name: "Website des Hotels: Schlafladen Hildesheim" }),
+      page.getByRole("link", { name: /Website des Hotels\s*:\s*Schlafladen Hildesheim/ }),
     ).toHaveAttribute("href", "https://schlafladen.de/");
   });
 
