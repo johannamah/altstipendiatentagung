@@ -48,7 +48,7 @@ describe("Unterkünfte", () => {
   });
 
   it.each(unterkuenfte.filter((u) => u.kontingent).map((u) => [u.name, u] as const))(
-    "%s nennt das Stichwort und einen Buchungslink",
+    "%s nennt das Stichwort und eine Website",
     (_name, unterkunft) => {
       expect(unterkunft.kontingent).toBe(true);
       // Wortlaut laut Programmheft - so wird er bei der Buchung angegeben.
@@ -79,7 +79,7 @@ describe("Unterkünfte", () => {
 
   /** Kampagnen- und Klick-Kennungen verraten Dritten, woher jemand kommt. */
   it.each(unterkuenfte.map((u) => [u.name, u.web ?? ""] as const))(
-    "Buchungslink von %s enthält keine Tracking-Parameter",
+    "Website von %s enthält keine Tracking-Parameter",
     (_name, web) => {
       expect(web).not.toMatch(/[?&](utm_|gclid|gclsrc|msclkid|fbclid)/);
     },
@@ -91,4 +91,22 @@ describe("Unterkünfte", () => {
       expect(ortIds.has(ortId ?? ""), `${ortId} fehlt in orte.json`).toBe(true);
     },
   );
+});
+
+/**
+ * Gebucht wird per E-Mail oder Telefon mit dem Stichwort; die Seite hat keine
+ * Buchen-Schaltflächen mehr (22.12.2026). Die FAQ verspricht deshalb auch
+ * keine Buchungslinks.
+ */
+describe("FAQ zur Übernachtung", () => {
+  const antwort = (lade("faq.json") as { id: string; antwort: string }[]).find(
+    (eintrag) => eintrag.id === "uebernachtung",
+  )?.antwort;
+
+  it("verweist auf die Kontaktdaten zur Buchung statt auf Buchungslinks", () => {
+    expect(antwort).toBe(
+      "Ja. In mehreren Hotels sind Zimmerkontingente für die Tagung reserviert. " +
+        "Adressen, Preise und Kontaktdaten zur Buchung findest Du unter „Unterbringung“.",
+    );
+  });
 });

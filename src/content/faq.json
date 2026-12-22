@@ -84,7 +84,7 @@
     "id": "uebernachtung",
     "reihenfolge": 9,
     "frage": "Gibt es eine Übernachtungsmöglichkeit?",
-    "antwort": "Ja. In mehreren Hotels sind Zimmerkontingente für die Tagung reserviert. Adressen, Preise und Buchungslinks findest Du unter „Unterbringung“.",
+    "antwort": "Ja. In mehreren Hotels sind Zimmerkontingente für die Tagung reserviert. Adressen, Preise und Kontaktdaten zur Buchung findest Du unter „Unterbringung“.",
     "verweis": {
       "text": "Zur Unterbringung",
       "href": "/unterbringung"

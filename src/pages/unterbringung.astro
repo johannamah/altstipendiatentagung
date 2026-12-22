@@ -48,7 +48,7 @@ const empfehlungen = alle.filter((eintrag) => !eintrag.data.kontingent);
 
         {haus.stichwort && (
           <p class="stichwort">
-            Bei der Buchung angeben: <b>„{haus.stichwort}“</b>
+            Buchung per E-Mail oder telefonisch mit dem Hinweis: <b>„{haus.stichwort}“</b>
             {haus.zeitraum && <> · Zeitraum {haus.zeitraum}</>}
           </p>
         )}
@@ -90,14 +90,6 @@ const empfehlungen = alle.filter((eintrag) => !eintrag.data.kontingent);
             <span>Frühstück: {haus.fruehstueck}</span>
           </p>
         )}
-        {haus.web && (
-          <p>
-            <a class="buchen" href={haus.web} target="_blank" rel="noopener">
-              <Ikone name="globe" />
-              Buchen<span class="nur-vorlesen">: {haus.name}</span>
-            </a>
-          </p>
-        )}
         {haus.ortId && orte.get(haus.ortId) && <Ortsangabe ort={orte.get(haus.ortId)!} />}
         {haus.telefon && (
           <p class="zeile">
@@ -109,6 +101,16 @@ const empfehlungen = alle.filter((eintrag) => !eintrag.data.kontingent);
           <p class="zeile">
             <Ikone name="mail" />
             <a href={`mailto:${haus.email}`}>{haus.email}</a>
+          </p>
+        )}
+        {/* Gebucht wird per E-Mail oder Telefon (22.12.2026). Die Website
+            bleibt zur Information, aber ohne Buchen-Schaltfläche. */}
+        {haus.web && (
+          <p class="zeile">
+            <Ikone name="globe" />
+            <a href={haus.web} target="_blank" rel="noopener">
+              Website des Hotels<span class="nur-vorlesen">: {haus.name}</span>
+            </a>
           </p>
         )}
       </div>
@@ -156,7 +158,7 @@ const empfehlungen = alle.filter((eintrag) => !eintrag.data.kontingent);
               <p class="zeile">
                 <Ikone name="globe" />
                 <a href={haus.web} target="_blank" rel="noopener">
-                  Website des Hotels
+                  Website des Hotels<span class="nur-vorlesen">: {haus.name}</span>
                 </a>
               </p>
             )}
@@ -220,19 +222,6 @@ const empfehlungen = alle.filter((eintrag) => !eintrag.data.kontingent);
     font-size: var(--schrift-klein);
     font-weight: 400;
     color: var(--text-leise);
-  }
-
-  .buchen {
-    display: inline-flex;
-    gap: var(--raum-2);
-    align-items: center;
-    min-height: 44px;
-    padding: var(--raum-2) var(--raum-6);
-    font-weight: 700;
-    color: var(--kachel-blau-text);
-    text-decoration: none;
-    background: var(--kachel-blau-von);
-    border-radius: 999px;
   }
 
   .stichwort {
